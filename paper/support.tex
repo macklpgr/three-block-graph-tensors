@@ -1,0 +1,137 @@
+\section{What Ptolemy misses without a cut gap}\label{sec:support}
+
+We continue to allow arbitrarily small cut gaps. In the CAT$(0)$ problem, Theorem~\ref{thm:cat95} gives
+\[
+       A_4-M\le\frac{b^2}{4(W-2b)}\qquad(M\ge19W/20).
+\]
+A triangle with weights $W-2b,b,b$ attains this bound. What can one recover from Ptolemy, even allowing \emph{every} quadratic mass test?
+
+\begin{thm}[Support hierarchy]\label{thm:support}
+For $k\in\{3,4,\ldots\}\cup\{\infty\}$ put $h=k-2$. Define
+\[
+ T_h=\frac{2\lfloor h/2\rfloor}{2-\sqrt2}+(h\bmod 2),
+ \qquad \gamma_h=\frac{1-1/T_h}{\sqrt2},\qquad T_\infty=\infty .
+\]
+Over all finite weighted graphs,
+\begin{equation}\label{eq:support}
+                \limsup_{0<b/W\to0}\frac{W(B_k-M)}{b^2}=1-\gamma_h .
+\end{equation}
+One graph sequence realizes all the limits, with a choice of table for each $k$.
+\end{thm}
+
+For $k=3,4,\infty$ the constants are respectively $1,1/2,1-1/\sqrt2$. Thus the limiting coefficient for the full Ptolemy--Zhou bound is strictly greater than $1/4$. This is a separation of relaxations. It gives no counterexample for tensor exponents.
+
+\subsection{An interior set must contain edges}
+
+Work along any sequence with $0<b/W\to0$, and with feasible scores $P>M$. Use Section~\ref{sec:diameter} through Lemma~\ref{lem:rough}. Only three-site mass tests were used there. In particular $0<t\le3b/W$, $f+\sum wE\le3tb$. With $y_i=s_i/t$, the identity \eqref{eq:basicround} and the product estimate in that lemma give
+\begin{equation}\label{eq:Pbound}
+ P-M\le-Mt^2+2t\sum w_{ij}(y_i+y_j)U_{ij}+O(t^2 b).
+\end{equation}
+
+Fix $0<\delta<1/2$ and put $J=\{i:r'_i\ge\delta\}$. For sets $S,T$ use the ordered sum $A(S,T)=b^{-1}\sum_{i\in S,j\in T} w_{ij}$. Since $U_{ij}\ge\delta$ on edges incident to $J$, we have $A(J,J)=O_\delta(1)$. If $z$ is supported on $J$ with $|z_i|\le1$, both $v\pm\delta z$ are valid probabilities. Averaging their expected cut values gives
+\begin{equation}\label{eq:psd}
+             b^{-1}\sum_{i,j} w_{ij} z_i z_j\ge-f/(b\delta^2)=-o(1).
+\end{equation}
+Consequently, uniformly over $S\subset J$,
+\begin{equation}\label{eq:bin}
+                 A(S,S)=o(1)\quad\Longrightarrow\quad A(S,J)=o(1).
+\end{equation}
+Indeed take $z=\one_S-\xi\one_J$ and let first $b/W$ and then $\xi>0$ tend to zero.
+
+Write $c=\sqrt{1-\gamma_h}$ and fix $\eps>0$. We claim
+\begin{equation}\label{eq:bad}
+          B=\{i\in J:y_i>c/2+\eps\}\qquad\Longrightarrow\qquad A(B,J)=o(1).
+\end{equation}
+Suppose otherwise. Pass to a subsequence on which $A(B,J)$ is bounded below by a positive constant. Partition $B$ by $x_i$ into intervals of length at most $\eta$, small in terms of $\delta,\eps$. Some part $S$ has $A(S,J)$ bounded away from zero, hence also $A(S,S)$ by \eqref{eq:bin}. Take $x_0$ in the occupied interval and put $Q_0=2x_0(1-x_0)$, bounded below in terms of $\delta$. Sample an oriented internal edge $ij$ proportionally to weight. Each endpoint has the same law $\mu$ on $S$. Call an internal edge good if
+\[
+                          d_{ij}\ge Q_0-3\eta .
+\]
+All but $o(b)$ internal weight is good, since $Q_{ij}\ge Q_0-2\eta$ and $\sum wE\le3tb$.
+
+\subsection{Using the edge test twice}
+
+For each good $ij$, all but $o(1)$ of the $\mu$-mass of labels $l$ satisfy
+\begin{equation}\label{eq:twice}
+                 2d_{il}d_{jl}\ge(Q_0-3\eta)^2-4\eta .
+\end{equation}
+Indeed partition the violating labels by $(d_{il},d_{jl})$ into squares of side $\eta$. If two in one square, $l,l'$, formed a good edge, Ptolemy would give
+\[
+ (Q_0-3\eta)^2\le d_{ij}d_{ll'}
+          \le d_{il}d_{jl'}+d_{il'}d_{jl}\le 2d_{il}d_{jl}+2\eta ,
+\]
+a contradiction. Every square therefore has internal weight $o(b)$ and hence $\mu$-mass $o(1)$ by \eqref{eq:bin}. The number of squares is bounded for fixed $\eta$, and the estimates are uniform in $ij$. Averaging \eqref{eq:twice} by the arithmetic-geometric mean inequality over $l$ and over the edge gives
+\begin{equation}\label{eq:mid}
+                    \mu^\top d\mu\ge Q_0/\sqrt2-O_\delta(\eta)-o(1).
+\end{equation}
+
+When $h=\infty$ take $\nu=\mu$. Otherwise draw $\lfloor h/2\rfloor$ independent oriented internal edges and, for odd $h$, one independent extra label of law $\mu$. Give each paired endpoint mass $1/[(2-\sqrt2)T_h]$, and the extra label mass $1/T_h$. Merge repetitions. Between different draws the expected distance satisfies \eqref{eq:mid}. Within a pair it is at least $Q_0-3\eta-o(1)$. Summing, there is a realization $\nu$ on at most $h$ labels with
+\begin{equation}\label{eq:nu}
+                  \nu^\top d\nu\ge Q_0\gamma_h-O_\delta(\eta)-o(1).
+\end{equation}
+Indeed in units of $Q_0/\sqrt2$, a pair of masses $r,r$ costs $2(2-\sqrt2)r^2$ relative to a constant table of ones, and the singleton costs its squared mass. The total cost is $1/T_h$. The estimate also holds for $h=1$.
+
+Use this $\nu$ with the two anchors. Equation \eqref{eq:joint} remains valid because the support has size at most $k$. With bars denoting $\nu$-means, take $z=t/(2D\bar y)$, which lies in $[0,1/2]$ eventually. We get
+\[
+ (c/2+\eps)^2<\bar y^2\le D^{-1}
+ \left(\bar s+\bar x(1-\bar x)-\tfrac12\nu^\top d\nu\right)
+ \le c^2 Q_0/2+O_\delta(\eta)+o(1).
+\]
+Since $Q_0\le1/2$, choosing $\eta$ sufficiently small proves \eqref{eq:bad}.
+
+Outside $J$ we have $y_i\le\sqrt{(2/D)(2\delta+2\theta)}$ by \eqref{eq:basic} and Lemma~\ref{lem:rough}. Everywhere $y_i\le 1/[2(1-t)]$. Since $c>1/2$, we can fix $\delta$ so small that an edge leaving $J$ or outside it has $y_i+y_j\le c$ eventually. On edges within $J$ we have $y_i+y_j\le c+2\eps$ except on $o(b)$ weight. Thus \eqref{eq:Pbound} gives, on letting $\eps\downarrow0$,
+\[
+       P-M\le -Mt^2+(2c+o(1))tb\le(c^2+o(1))b^2/M .
+\]
+This proves the upper bound in \eqref{eq:support}.
+
+\subsection{An edge and a high-girth graph}
+
+Let $L$ tend to infinity through positive integers. Take one edge of weight $L$ between two anchors, and a disjoint simple graph of total weight 1 on the remaining labels, called middle labels. Require arbitrarily large prescribed girth and maximum cut $1/2+o(1/L)$ on this second graph.
+
+For existence, fix $L$, girth target $g_0$ and $\epsilon=L^{-2}$. Use the random graph on $n$ vertices with independent edge probability $r/n$. For fixed sufficiently large $r$ in terms of $\epsilon$, binomial tail bounds and a union bound give at least $(1-\epsilon)rn/2$ edges and no cut with more than $(1+\epsilon)rn/4$ edges, with probability tending to one. Indeed each cut is dominated by a binomial variable with $\lfloor n^2/4\rfloor$ trials, and $2^n\exp(-\epsilon^2 rn/13)$ tends to zero. The expected number of cycles shorter than $g_0$ is at most $\sum_{j=3}^{g_0-1} r^j/(2j)$. Delete one edge per short cycle, losing $o(n)$ edges, and give the remaining edges equal weights of sum one. Choosing $n$ large enough at each $L$ gives the claimed graphs.
+
+Fix $0<\beta<\sqrt{1-\gamma_h}$ and put
+\[
+ t=\frac{\beta}{2L},\qquad D=1-t^2,\qquad R=\frac{D+\beta t}{2},
+ \qquad \Lambda=\frac{2R^2}{D}.
+\]
+Give the anchors mutual distance $D$ and distance $R$ from each middle label. For middle labels at graph distance $\ell_{ij}$ define, with $\alpha>0$ tending to zero,
+\begin{equation}\label{eq:kernel}
+ K_{ij}=(-1)^{\ell_{ij}}(1+\ell_{ij})^{-\alpha},\qquad
+ \rho_{ij}=\Lambda\sqrt{\frac{1-K_{ij}}{1+2^{-\alpha}}}.
+\end{equation}
+Use $K_{ij}=0$ between components. The largest middle distance is $\Lambda$, attained on every middle edge.
+
+\para{Local Euclidean distances.}
+For fixed $\alpha$ and any fixed number of distinct middle labels, their block of $K$ is positive definite once the girth is sufficiently large. If this failed, take a sequence of counterexamples of increasing girth and pass to a subsequence on which all marked distances converge in $\mathbb N\cup\{\infty\}$. Inside each class of finite limiting distances, the shortest paths between marks have bounded total length. They eventually form a tree, whose marked type can be fixed along a further subsequence. The limiting matrix is block diagonal. Each tree block is a positive mixture of kernels $(-e^{-s})^\ell$ with density $s^{\alpha-1}e^{-s}/\Gamma(\alpha)$ on $s>0$, by the gamma integral. For each $s$ a fair root sign, multiplied along edges by independent signs of mean $-e^{-s}$, gives this covariance. Every pattern of signs at distinct marks has positive probability, proving strict positive definiteness. This contradicts the assumed failure.
+
+Choose girth large enough for all blocks of size at most $\max(4,L)$, and also larger than $4\exp(1/\alpha^2)$. On middle quadruples \eqref{eq:kernel} now gives scaled Euclidean chord distances. Triangles involving anchors hold since $D\le2R$ and $\Lambda\le D$ for large $L$. With one anchor Ptolemy reduces to a middle triangle inequality, and with both it follows from $D\Lambda=2R^2$.
+
+\para{The middle mass bound.}
+For all laws $\nu$ on at most $h$ middle labels we claim, uniformly,
+\begin{equation}\label{eq:midmass}
+                  \nu^\top\rho\nu\le \Lambda(\gamma_h+o(1)).
+\end{equation}
+For $h=\infty$, test $K$ on $L$ independent samples of law $\nu$, allowing repetitions. The expected sum of the entries is $L+L(L-1)\nu^\top K\nu\ge0$. Cauchy--Schwarz in \eqref{eq:kernel} gives the assertion.
+
+For fixed finite $h$, pass to a subsequence on which the masses, kernel magnitudes and signs on the support converge, keeping the support size fixed. The limiting magnitudes $c_{ij}$ are ultrametric similarities, since
+\[
+ (1+\ell_{ij})^{-\alpha}\ge 2^{-\alpha}
+  \min\{(1+\ell_{il})^{-\alpha},(1+\ell_{lj})^{-\alpha}\}.
+\]
+Inside any class with positive limiting similarities all distances are eventually below $\exp(1/\alpha^2)$. The shortest paths for each triple contain no cycle. Thus each triple has even total distance and the limiting signs are $\sigma_i\sigma_j$ for some signs $\sigma_i$. Apply Theorem~\ref{thm:energy} in Appendix~\ref{sec:energy} to get \eqref{eq:midmass} along this subsequence. This gives the uniform claim, since a sequence violating it would also have such a subsequence.
+
+\para{Checking the budget.}
+For finite $k$ a support with at most one anchor has diameter at most $1/2+o(1)$, so the test is at most $(1+o(1))(1-1/k)<1$ eventually. In all other cases \eqref{eq:midmass} applies to the middle part. For fixed total middle mass $z$ split the remaining mass equally between anchors to maximize the test. The resulting value is bounded by
+\[
+ D(1-z)^2+4Rz(1-z)+2z^2\Lambda(\gamma_h+o(1))
+ = D+2\beta tz-\bigl[D+2\beta t-2\Lambda(\gamma_h+o(1))\bigr]z^2 .
+\]
+The bracket tends to $1-\gamma_h>\beta^2$, so this is at most 1. The score and cut weight are
+\[
+ LD+\Lambda=L+\tfrac12+\frac{\beta^2}{4L}+O(L^{-2}),
+ \qquad M=L+\tfrac12+o(L^{-1}).
+\]
+Since $b=1/2+o(L^{-1})$, letting $\beta$ increase to $\sqrt{1-\gamma_h}$ proves sharpness. The girth and cut requirements were independent of $k,\beta$. On this same graph sequence the liminf for the optimum is thus at least $\beta^2$ for every fixed admissible $\beta$. This proves Theorem~\ref{thm:support}.
+
+One sees the missing curvature already on one middle edge together with both anchors. In a CAT$(0)$ space its endpoints would both lie within $\sqrt{R^2-D^2/4}$ of the anchor midpoint, whereas their prescribed mutual distance tends to $1/2$.

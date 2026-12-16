@@ -1,0 +1,20 @@
+0 to 1/28, adaptive=False: 58 boxes, maximum depth 4
+1/28 to 1/25, adaptive=False: 97 boxes, maximum depth 5
+1/25 to 1/24, adaptive=False: 115 boxes, maximum depth 6
+1/24 to 1/23, adaptive=False: 166 boxes, maximum depth 7
+1/23 to 1/22, adaptive=False: 442 boxes, maximum depth 10
+1/36 to 1/25, adaptive=True: 73 boxes, maximum depth 5
+1/25 to 1/20, adaptive=True: 145 boxes, maximum depth 6
+1/20 to 1/17, adaptive=True: 274 boxes, maximum depth 8
+1/17 to 1/16, adaptive=True: 262 boxes, maximum depth 8
+1/16 to 1/15, adaptive=True: 361 boxes, maximum depth 8
+1/15 to 1/14, adaptive=True: 544 boxes, maximum depth 10
+1/14 to 1/13, adaptive=True: 913 boxes, maximum depth 12
+1/13 to 1/12, adaptive=True: 970 boxes, maximum depth 12
+1/12 to 1/11, adaptive=True: 622 boxes, maximum depth 10
+1/11 to 1/10, adaptive=True: 460 boxes, maximum depth 8
+1/10 to 1/9, adaptive=True: 397 boxes, maximum depth 7
+1/9 to 1/8, adaptive=True: 337 boxes, maximum depth 6
+1/8 to 1/6, adaptive=True: 376 boxes, maximum depth 7
+1/6 to 1/5, adaptive=True: 55 boxes, maximum depth 4
+Certified boxes 6667

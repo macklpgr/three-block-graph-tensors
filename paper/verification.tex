@@ -1,0 +1,33 @@
+\section{Scope and verification}\label{sec:verification}
+
+\para{Proofs and computations.}
+The sharp leading thresholds, the five-label refinement, the three-block transition and their examples, the finite sharp threshold for isolated cuts, the sharp error order, both support hierarchies and the equality classification in Appendix~\ref{sec:energy} are mathematical arguments in this paper. The theorem on the $95\%$ range uses the exact finite check described in Appendix~\ref{sec:cat95}. No computational search for optimizers enters these proofs.
+
+\para{Formal proofs.}
+The accompanying Lean 4 sources provide independent proofs of the following statements.
+\begin{itemize}
+\item \texttt{Dominant.Graph.maximum} and \texttt{Dominant.Graph.rigidity} prove the second case of Theorem~\ref{thm:four}. Their free-degree parameter $F$ is $2H$ in this paper. The hypothesis \texttt{Four} includes the pseudometric axioms, Ptolemy and the mass test on four possibly repeated labels. The attaining table satisfies \texttt{AllMass}. The formal proof uses deterministic rounding of a quadratic and a different choice of intermediate constants.
+\item The six declarations in \texttt{FiveMatch.lean} check scalar inequalities in Lemma~\ref{lem:Z} and Theorem~\ref{thm:fifth}, including the three component cases in the matching argument. They start from the stated bounds on coordinates, heights and distances. The geometric reductions and the matching construction are hand proofs.
+\item \texttt{SignedEnergy.energy\_bound} proves the upper bound of Theorem~\ref{thm:energy} for every finite set with the stated similarity inequalities. The sharp examples and the full equivalence for equality are justified here on paper.
+\end{itemize}
+The formalization does not assume or verify any tensor result. In particular the arguments at thresholds \eqref{eq:threshold}, \eqref{eq:mass-threshold} and \eqref{eq:fifth} are not fully formalized. The separate rational computation for Theorem~\ref{thm:cat95} is in Python. The verification guide gives dependency versions and commands. Additional regression tests check the endpoint arithmetic of the main estimates, the numerical enclosure in Appendix~\ref{sec:fourmass} and the finite examples. For Proposition~\ref{prp:next} they include rational enclosures at $n=10^8,10^{10}$ and enumeration of all $243$ labeled three-block assignments at each size.
+
+\para{Finite regressions.}
+The transition check enumerates cuts, free sets and three-block
+partitions up to color permutation for $95{,}543$ nonbipartite weightings
+on four and five vertices. It checks \eqref{eq:envelope3}, strict loss
+for suboptimal mergers, and the classification when \eqref{eq:threeboundary}
+holds and $H>0$. It also tests $8{,}091$ four-vertex books, including
+rational perturbations of the boundary. A separate check enumerates
+integral pairings on subgraphs of $K_{2,2}$ with capacities in
+$\{0,1,2\}$ and one outside label. It checks the independent-set bound,
+marginals, height coefficients and three-label support limit.
+These finite tests do not establish the general inequalities.
+
+\para{External assumptions.}
+Every assertion about $\Gamma_K$ uses the inputs stated in Section~\ref{sec:intro}. The geometric results do not require the tensor inputs. We use the
+metric part of \cite[Theorem 4]{Wang} for the tree bound and
+\cite[Corollary 6(i) and Theorem 8]{Wang} for four- and five-vertex
+equalities involving $B_\infty$.
+None of these results is needed for the proofs of
+Theorems~\ref{thm:main}, \ref{thm:fifth} and \ref{thm:threeboundary}.

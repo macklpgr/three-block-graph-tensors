@@ -1,0 +1,135 @@
+\section{The exact cost of the four-label test}\label{sec:fourmass}
+
+Theorem~\ref{thm:main} uses four-label tests. In the absence of a gap the same tests have a strictly positive limiting cost. We compute this cost by a pair of matching constructions for the variational problem of Section~\ref{sec:books}. The random approximation in the upper bound identifies the distribution function used for the lower bound.
+
+\begin{thm}\label{thm:fourmass}
+Let $w$ be the solution in $(0.098,0.099)$ of
+\[
+        2T-1=2w(T+U),\qquad T=e^{2w},\quad U=e^{2(1-w)} .
+\]
+Write $E=TU=e^2$ and $R=U^2-T^2-2-4E(1-2w)$. Then
+\[
+              \Delta_2=\frac1{2R+4(T+U)}=0.02068705\ldots .
+\]
+\end{thm}
+
+\para{From jumps to three levels.}
+Put $c=1/(2R+4(T+U))$ and $p=cR=\tfrac12-2c(T+U)$. Let $F$ be the distribution function of a law on $(0,1)$. By \eqref{eq:variance}, the condition \eqref{eq:step} for $h=2$ says
+\begin{equation}\label{eq:levels}
+      \int_0^1(F-S)^2\,dx\ \ge\ c\bigl(2(D-A)-1\bigr)
+\end{equation}
+for every nondecreasing step function $S$ with three consecutive levels $A,B,D$ and jumps in the support of the law. Levels may coincide. The freedom to add a constant to all three levels is essential here.
+
+\subsection{The random approximation}
+
+Use a uniform parameter $v\in[0,1]$. Define three functions $a,b,d$ by
+\begin{align*}
+ b(v)&=
+ \begin{cases}
+   p+4ce^{2v},&0\le v\le w,\\
+   \frac12+2c(e^{2v}-e^{2(1-v)}),&w\le v\le1-w,\\
+   1-p-4ce^{2(1-v)},&1-w\le v\le1,
+ \end{cases}\\
+ a(v)&=
+ \begin{cases}
+   p-2(p+2c)e^{-2v},&0\le v\le w,\\
+   \frac12-2ce^{-2v}\bigl(R+2+T^2+E+4E(v-w)\bigr),&w\le v\le1-w,\\
+   p,&1-w\le v\le1 ,
+ \end{cases}
+ \qquad d(v)=1-a(1-v).
+\end{align*}
+Thus $b(v)=1-b(1-v)$. Write $y=(a+b)/2$, $l=b-a$ and $q=y(1-w)=\tfrac12-2cT$. The choice of levels satisfies the following identities.
+\begin{equation}\label{eq:calibration}
+ \begin{gathered}
+ y(0)=0,\quad y'=l>0\quad(0<v<1-w),\qquad
+ 0<y'<l\quad(1-w<v<1),\\
+               \int_0^1a(v)\,dv=0,\qquad \int_0^1a(v)^2\,dv=c .
+ \end{gathered}
+\end{equation}
+
+Here and below derivative formulas are understood off the break points. To check the ranges, the difference $2(1-w)e^{2w}-2we^{2(1-w)}-1$ has derivative $2(1-2w)(T-U)<0$. Its signs at $0.098529690$ and $0.098529691$ are respectively positive and negative. These bounds, $9<R<10$ and $0.02068705<c<0.02068706$ follow for example by summing the exponential series through degree 20 and bounding the remaining terms by twice the first omitted term for arguments in $[0,2]$. The formulas for $p,R$ give continuity at both joins. On $[0,1-w]$, $a$ increases strictly since $R+2+T^2>E$, and $b>a$ since $a\le p<b$. Differentiate the formulas to get $y'=l$ there. On the last interval $y'=4ce^{2(1-v)}<1-2p-4ce^{2(1-v)}=l$. Reflection gives $d>b$.
+
+For the integrals, use $b-a=y'$ and $b^2-a^2=(y^2)'$ up to $1-w$. The first gives
+\[
+     \int_0^1 a=\tfrac12-q-w(1-2p)+2c(T-1)
+               =2c[2T-1-2w(T+U)]=0.
+\]
+The second gives
+\begin{align*}
+ \int_0^1 a^2
+ &=wp^2-q^2+\int_0^{1-w} b^2\\
+ &=2w(p^2-1/4)+4cp(T-1)+2cT+2c^2R\\
+ &=c+2c(p+1/2)[2T-1-2w(T+U)]=c .
+\end{align*}
+
+For $u\in[0,1]$, approximate $u$ by the nearest of $a(v),b(v),d(v)$ and denote the expected squared error by $J(u)$. We claim
+\begin{equation}\label{eq:flatcost}
+             J(u)\le c,\qquad J(u)=c\text{ on }[0,q]\cup[1-q,1].
+\end{equation}
+By symmetry take $u\le1/2$. The two thresholds are $y(v)$ and $1-y(1-v)$, the latter always above $1/2$. Differentiating the minimum away from ties, which have zero probability at fixed $u$, gives
+\[
+   \tfrac12 J'(u)=u-\int_{\{v:\,y(v)<u\}}l(v)\,dv .
+\]
+By \eqref{eq:calibration} this vanishes up to $q$ and is nonpositive from $q$ to $y(1)$. Beyond that point it equals $u-1/2$. Now use $J(0)=c$.
+
+For a finitely supported law, taking the nearest levels to $F(x)$ gives a nondecreasing step function with jumps only at support points. Its first and last levels are $a,d$, respectively, for almost every $v$. The average span is $\int(d-a)=1$. Hence if \eqref{eq:levels} holds with any constant $c'$ in place of $c$, averaging and using \eqref{eq:flatcost} gives $c'\le c$. This proves $\Delta_2\le c$.
+
+\subsection{A distribution for which the approximation is optimal}
+
+On $[0,1-w]$ put
+\[
+                X(v)=\frac{2ce^{2v}}{l(v)} .
+\]
+It increases from $x_0=c/(p+4c)$ to $1/2$. Indeed $l(1-w)=4cU$ and $X'/X=2a'/l$ by $y'=l$. Extend $X$ by $1/2$ for $v\ge1-w$, and write $Y(v)=1-X(1-v)$.
+
+Define the increasing distribution function $F$ on the left half of the interval by
+\[
+ F(x)=0\quad(0\le x\le x_0),\qquad
+ F(X(v))=y(v)\quad(0\le v<1-w).
+\]
+Reflect by $F(x)=1-F(1-x)$ on the right half and take the right-continuous value at $1/2$. Thus $F$ jumps from $q$ to $1-q$ at $1/2$. This is the interval of values on which the error in \eqref{eq:flatcost} can be smaller than $c$.
+
+Fix two jump positions $x_0\le x\le z\le 1-x_0$ and minimize
+\[
+        \int_0^1 (F-S)^2-c\bigl(2(D-A)-1\bigr)
+\]
+over the three levels. Put $G(x)=\int_0^x F$. The minimizing levels are
+\begin{equation}\label{eq:centers}
+ A(x)=\frac{G(x)-c}{x},\qquad
+ B(x,z)=\frac{G(z)-G(x)}{z-x},\qquad
+ D(z)=1-A(1-z).
+\end{equation}
+They are ordered by monotonicity of $F$. When $x=z$, the middle level is immaterial. Denote this continuous minimum by $J_0(x,z)$.
+
+\para{A family of stationary pairs.}
+For $x=X(v)$, $z=Y(v)$ the levels in \eqref{eq:centers} are exactly $a(v),b(v),d(v)$. Indeed,
+\[
+           G(X(v))=a(v)X(v)+c
+\]
+at $v=0$, and differentiation preserves the identity since $X'l=2Xa'$ up to $1-w$. Both sides are constant afterwards. Reflection gives the last level. For the middle one use
+\[
+  b-X(b-a)+(1-Y)(d-b)=1/2.
+\]
+On the central parameter interval this follows by cancellation of the two exponentials. On $0\le v\le w$ use $Y=1/2$, $d=1-p$, $X(b-a)=2ce^{2v}$ and $b=p+4ce^{2v}$. The last interval follows by symmetry. This proves the claimed identities because $\int_0^1 F=1/2$.
+
+The nearest-level approximation of $F$ has these jump positions. For example, the first threshold $y(v)$ is attained at $X(v)$ when $v<1-w$, and otherwise falls in the jump of $F$ at $1/2$. At differentiability points the boundary derivatives are
+\begin{equation}\label{eq:jder}
+  \partial_x J_0=(B-A)(2F(x)-A-B),\qquad
+  \partial_z J_0=(D-B)(2F(z)-B-D).
+\end{equation}
+Thus $J_0(X(v),Y(v))$ is constant. Each moving boundary is at the midpoint of its two levels, and a stationary boundary makes no contribution. Continuity covers the joins. The constant is zero by averaging over $v$, using \eqref{eq:flatcost}, the range of $F$ and the average span one.
+
+\para{Global optimality.}
+For $x<1/2$ let $r(x)=Y(v)$ where $X(v)=x$ and $v<1-w$. This function is continuous and nondecreasing, with $r(x_0)=1/2$. For fixed $x$, the middle mean $B(x,z)$ increases weakly with $z$. At $z=r(x)$ it equals $2F(x)-A(x)$, so \eqref{eq:jder} gives
+\[
+      \partial_x J_0\le0\quad\text{if }z\ge r(x),\qquad
+      \partial_x J_0\ge0\quad\text{if }z\le r(x).
+\]
+For fixed $z\ge1/2$ the minimum over $x\le1/2$ is therefore at a point of our family. If $z$ exceeds the range of $r$, use $x=1/2$ and $v\in[1-w,1]$. For $x<z<1/2$ one has
+\[
+              B(x,z)\ge A(z),\qquad D(z)\ge B(z,r(z)).
+\]
+Indeed the first left side averages a terminal portion of $[0,z]$, while the second includes the entire right tail and a positive correction. Their sum is at least $2F(z)$, so $\partial_z J_0\le0$. Moving $z$ to $1/2$ cannot increase the minimum. Reflection and continuity cover the other positions. Thus $J_0\ge0$ throughout the triangle.
+
+Finally take any $0<c'<c$. Replacing $c$ in the cost by $c'$ makes its minimum strictly positive for every pair of jumps. For span above $1/2$ this follows from the strict improvement in the penalty, and for smaller or equal span it follows because $F$ is not a step function. The minimum is uniformly positive by compactness and continuity, including at $x=z$. Approximate $F$ in $L^2$ by distribution functions of finite laws supported on $[x_0,1-x_0]$. The minimized costs converge uniformly. Indeed the formulas \eqref{eq:centers}, or the corresponding right-tail mean for an asymmetric approximation, keep all minimizing levels uniformly bounded since the two exterior intervals have length at least $x_0$. The approximating laws therefore satisfy \eqref{eq:levels} with $c'$ once sufficiently close. Lemma~\ref{lem:variational} and $c'\uparrow c$ prove $\Delta_2\ge c$ and complete the proof of Theorem~\ref{thm:fourmass}.
+

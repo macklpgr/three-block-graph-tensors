@@ -1,0 +1,356 @@
+\section{The sharp bound above ninety-five percent}
+\label{sec:cat95}
+
+A comparison along one diameter gives the sharp coefficient well beyond
+the limiting regime. The same random cut works for every pair of sites.
+We give an exact certificate for the two scalar variables remaining after
+the geometric reduction.
+
+\begin{thm}\label{thm:cat95}
+Let a finite loopless graph have nonnegative edge weights $w_{ij}$,
+total weight $W>0$, maximum cut weight $M\ge 19W/20$, and $b=W-M$.
+Let $\rho$ be a table of distances between its labels in a CAT$(0)$ space.
+Coincident sites are allowed. For every probability vector $\mu$
+supported on at most four labels assume
+\begin{equation}\label{eq:cat95mass}
+  2\mu^\top\rho\mu\le 1 .
+\end{equation}
+Then
+\begin{equation}\label{eq:cat95graph}
+  P:=\sum_{i<j}w_{ij}\rho_{ij}\le M+\frac{b^2}{4(M-b)}.
+\end{equation}
+If $b>0$, equality is attainable precisely when the nonisolated labels
+admit a partition into three classes with all positive edges between classes
+and total weights $W-2b,b,b$ on the three class pairs.
+Every attaining table on these labels is constant within each class of
+such a partition. Its three distances, in the same order as the weights, are
+\[
+     1-t^2,\quad (1+t)/2,\quad (1+t)/2,\qquad t=\frac{b}{2(M-b)}.
+\]
+\end{thm}
+
+\subsection{The cut estimate and its application}
+
+Write $D$ for the diameter of $\rho$. Testing two equal masses shows
+$D\le 1$. If $D>0$ put $D=1-t^2$, $d=\rho/D$, and choose diameter
+endpoints $o,o'$. We use the coordinates
+\begin{equation}\label{eq:cat95coords}
+ d(o,i)=x_i+s_i,\qquad d(o',i)=1-x_i+s_i,\qquad
+ r_i=\min(x_i,1-x_i).
+\end{equation}
+Thus $0\le s_i\le r_i$ by the triangle inequality and the choice of diameter.
+
+\begin{lem}\label{lem:cat95cut}
+Assume \eqref{eq:cat95mass}. For either of the following choices of $\tau$,
+there is a random cut with independent bits and pairwise separation
+probabilities $V_{ij}$ satisfying
+\begin{equation}\label{eq:cat95cut}
+ d_{ij}\le \tau+(1-\tau)V_{ij}\qquad\text{for all }i,j.
+\end{equation}
+The choices are
+\begin{equation}\label{eq:cat95scale}
+ \begin{array}{lll}
+ \text{I} & \tau=t/(1-t), & 0\le t\le 1/22,\\
+ \text{II}& \tau=(19t^2+1/72)/(1-t^2), & 1/36\le t\le 1/5.
+ \end{array}
+\end{equation}
+For $t>0$, a tight pair has either opposite deterministic bits and distance
+$1$ in $d$, or one chosen endpoint and a site equidistant from both
+endpoints at $(1+t)/2$ in $\rho$. The latter requires $\tau=t/(1-t)$.
+If such a pair occurs, all tight pairs use only the two chosen sites
+and a single third site, up to coincidences.
+\end{lem}
+
+Two elementary estimates will be useful for both proofs. Put
+$b_0=t^2/D$ and $m_*=t/[2(1-t)]$. Test the masses
+$1/2-(1-x_i)z,1/2-x_i z,z$ on $o,o',i$, for $0\le z\le1/2$.
+The excess of $2\mu^\top d\mu$ above $1$ is
+$4s_i z-4(s_i+x_i(1-x_i))z^2$. Maximizing this quadratic gives
+\begin{equation}\label{eq:cat95triple}
+ s_i^2\le b_0(s_i+x_i(1-x_i)),\qquad s_i\le m_*.
+\end{equation}
+Indeed the maximizing $z$ is in the indicated interval when the
+quadratic is nonzero, and $x_i(1-x_i)\le1/4$.
+Ptolemy with $o,o'$ gives
+\begin{equation}\label{eq:cat95ptol}
+ d_{ij}\le x_i+x_j-2x_ix_j+s_i+s_j+2s_i s_j .
+\end{equation}
+This also follows by Euclidean Ptolemy in the two comparison triangles
+used below.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cat95} from Lemma~\ref{lem:cat95cut}]
+We may take $b>0$ and $P\ge M$, so that $t^2\le b/W\le1/20$.
+In range I, summing \eqref{eq:cat95cut} gives
+\[
+ P\le DM+t(1+t)b=M+bt-(M-b)t^2 .
+\]
+In range II the corresponding upper bound is
+$M+b/72-(M-19b)t^2$. This implies \eqref{eq:cat95graph} since
+$t^2\ge1/1296\ge b/[72(M-b)]$ and $M-19b\ge0$.
+
+We exclude $1/5\le t\le1/4$ by a coarser cut.
+Put $c=m_*(1+2m_*)/(1-2m_*)\le 1/3$, $c_i=\min(c,r_i)$, and
+switch each bit independently from the nearer endpoint with probability
+$(r_i-c_i)/(1-2c_i)$. Write $V$ for its separation probabilities.
+If $c_j=c$, set $B=s_i+s_j+2s_i s_j$ and $C=c_i+c_j-2c_i c_j$.
+Substitution in \eqref{eq:cat95ptol} yields
+\[
+ d_{ij}-V_{ij}\le(B+C)(1-V_{ij})+(B-C)V_{ij}.
+\]
+Here $C-B\ge c-m_*-2m_*(c+m_*)=0$, since $c_i\ge s_i$ and $s_i,s_j\le m_*$.
+Also $B+C\le2(m_*+c)$ since $C\le 2c-2c^2$.
+If both $c_i,c_j<c$, the bits are deterministic, so the triangle and
+diameter bounds give the same estimate
+$d_{ij}\le V_{ij}+2(m_*+c)(1-V_{ij})$.
+Since $2(m_*+c)=2t/(1-2t)\le1$, summation and $P\ge M$ would force
+\[
+ \frac Wb\le1+\frac{2(1-t^2)}{t(1-2t)}
+ \le 1+\frac{2}{(1/5)(1-2/5)}<20.
+\]
+
+For $b>0$ equality in \eqref{eq:cat95graph} requires $t>0$, since at $t=0$ the bound in range I is $M$. Every positive edge must be tight and every cut of positive
+probability must be optimal. The positive edges cannot all join opposite
+deterministic bits, since $b>0$. Thus the second type of tight pair in
+the lemma occurs, and the whole nonisolated table uses the three sites.
+In range II the identity
+$19t^2+1/72-t(1+t)=18(t-1/36)^2$ then forces $t=1/36$.
+In either range the quadratic upper bound from range I must be sharp,
+so $t=b/[2(M-b)]$. The cut in the proof below gives each label at the
+third site a fair bit. Assigning all of them to either side yields two
+optimal cuts. It follows that the two totals incident with that class
+are both $b$. No positive edge can join coincident sites.
+
+Conversely the stated triangle exists in the Euclidean plane.
+For total mass $z$ at the third site, splitting the rest equally between
+the endpoints maximizes $2\mu^\top\rho\mu$ and gives
+$1-(t-(1+t)z)^2$. The three class weights give precisely
+\eqref{eq:cat95graph} with equality.
+\end{proof}
+
+\subsection{Comparing the two orientations}
+
+We prove Lemma~\ref{lem:cat95cut}. At $t=0$, all $s_i=0$ and the independent
+Bernoulli bits with parameters $x_i$ suffice by \eqref{eq:cat95ptol}.
+For $t>0$ set
+\[
+ m=\tau/2,\qquad \theta=b_0/m,\qquad \chi=m_*/m .
+\]
+We have $m_*\le m<1/2$ by \eqref{eq:cat95scale}.
+Start each bit on the nearer side, breaking ties arbitrarily, and
+switch independently with probability
+\[
+                       v_i=\frac{(r_i-m)_+}{1-2m}.
+\]
+Call a label clipped if $r_i\le m$.
+
+The Euclidean comparison triangle on the unit base $oo'$ has third
+vertex $(X_i,Y_i)$, where
+\[
+ X_i=x_i+(2x_i-1)s_i,\qquad
+ Y_i=2\sqrt{x_i(1-x_i)s_i(1+s_i)}.
+\]
+Both $X_i$ and $X_j$ lie in $[0,1]$, so the line segment joining
+$(X_i,Y_i)$ to $(X_j,-Y_j)$ meets the base. Comparison to that point
+on the two sides followed by the triangle inequality gives
+\begin{equation}\label{eq:cat95triangles}
+          d_{ij}^2\le (X_i-X_j)^2+(Y_i+Y_j)^2 .
+\end{equation}
+
+For a pair of clipped labels on opposite sides, use the diameter bound.
+For a pair on the same side, orient the endpoints so both $x_i,x_j\le1/2$.
+For opposite sides with exactly one clipped, put the clipped label on the
+side of $o$. In these two cases the target in \eqref{eq:cat95cut} is
+\begin{equation}\label{eq:cat95target}
+ T=\xi_i+\xi_j-\frac{2(\xi_i-m)(\xi_j-m)}{1-2m},
+ \qquad \xi_i=\max(x_i,m),\qquad \xi_j=\max(x_j,m).
+\end{equation}
+In the second case one factor of the product vanishes.
+
+For opposite sides with neither label clipped, reflect one comparison
+triangle by replacing its $x$ with $1-x$. Compute $T$ and the upper
+comparison length $C$ from \eqref{eq:cat95target} and
+\eqref{eq:cat95triangles} in these new coordinates.
+Write $T',C'$ for the true target and the original comparison length.
+With $L=(1-2x_i)(1-2x_j)\ge0$ in the new coordinates, direct subtraction gives
+\begin{align*}
+ (C')^2-C^2&=L(1+2s_i)(1+2s_j),\\
+ T'-T&=L/(1-2m),\qquad
+ (T')^2-T^2=L(1+2m)/(1-2m).
+\end{align*}
+Since $(1+2m)^2\le(1+2m)/(1-2m)$, a tight or violating pair still
+satisfies $C\ge T$. The mass tests below use the true distances.
+We never assume there is a realized table after reflection.
+
+Reorder so that $p=x_i+s_i\le p'=x_j+s_j$. In all cases
+$T\ge\max(2m,x_i+m,x_j+m)$. If $p=0$, label $i$ coincides with $o$
+and equality requires $s_j=m$. By \eqref{eq:cat95triple} this forces
+$m=m_*$ and $x_j=1/2$. Henceforth suppose $p>0$ and that the pair is
+tight or violating. Define
+\[
+ q=p/p',\qquad h=(T-p')/p,\qquad k=s_i/p,\qquad \ell=s_j/p',
+ \qquad A=m/p'.
+\]
+Here $0<q\le1$, $0\le h\le1$ since $T\le C\le p+p'$, and
+$0\le k,\ell\le1/2$. The target and \eqref{eq:cat95triple} imply
+\begin{align}
+ A&\le\min\{(1+qh)/2,\ \ell+qh,\ qk+1-q+qh\},\label{eq:cat95A}\\
+ qk^2&\le\theta A,\quad \ell^2\le\theta A,\quad qk,\ell\le\chi A,\quad
+ \ell\le\frac{\theta+\sqrt{\theta^2+4\theta qh}}2 .\label{eq:cat95kle}
+\end{align}
+The last bound uses $\ell^2\le\theta(\ell+qh)$.
+
+\subsection{Two transfers and two mass tests}
+
+We first show, with $h'=1-q+qh$,
+\begin{equation}\label{eq:cat95transfer}
+ k\le 2\sqrt{th}-th,\qquad
+ \ell\le 2\sqrt{t h'}-t h'.
+\end{equation}
+Put $\eta=(m-s_j)/p\in[0,h]$. Use masses
+$c,c,z$ on the two endpoints and $j$, with
+$c=1/[2(1+t)]$, $z=t/(1+t)$. The slack in
+$2\mu^\top d\mu\le1/D$ is $4z(1-z)(m_*-s_j)\le4z(1-z)\eta p$.
+Transfer $0<\lambda\le c$ from the endpoint at distance $p$ from $i$
+to label $i$. Without reflection, $d_{ij}$ exceeds the distance from
+that endpoint to $j$ by at least $hp$. With reflection that distance
+is $1-x_j+s_j$, and the target satisfies
+\[
+       T'-(1-x_j+s_j)=2(m-s_j)-(T-p').
+\]
+Thus in both cases the excess is at least $p(2\eta-h)$.
+Dividing the change in the mass test by $4\lambda p$ gives
+\[
+      2ck-\lambda+z(2\eta-h)\le z(1-z)\eta/\lambda .
+\]
+Take $\lambda=\sqrt{z(1-z)\eta}\le c$, passing to a limit if $\eta=0$.
+Then $k\le2\sqrt{t\eta}-2t\eta+th\le2\sqrt{th}-th$ since $t\eta\le1/4$.
+Exchanging $i,j$ gives the second inequality.
+
+Next let a bar denote the average on $i,j$ with weights
+$\alpha,1-\alpha$. Put masses $z\alpha,z(1-\alpha)$ on $i,j$, and
+$1/2-(1-\bar x)z,1/2-\bar xz$ on the endpoints, with $0\le z\le1/2$.
+Use the original $x$ values to set the masses. The test reads
+\[
+ z\bar s-z^2\{\bar s+\bar x(1-\bar x)-\alpha(1-\alpha)d_{ij}\}
+ \le b_0/4 .
+\]
+The braces are at most $\bar p-\bar x^2-\alpha(1-\alpha)T$, where
+$\bar p=\alpha p+(1-\alpha)p'$ and we now use the coordinates after
+any reflection. Indeed the original $\bar x(1-\bar x)$ then exceeds
+the reflected one by $\alpha(1-\alpha)L$, covered by $d_{ij}-T\ge T'-T\ge L$.
+If $\bar s\ge b_0$, take $z=b_0/(2\bar s)$ to get
+\[
+                \bar s^2\le b_0(\bar p-\bar x^2-\alpha(1-\alpha)T).
+\]
+Otherwise use $\bar s<b_0$ directly. Put $S=k+\ell$, $U=qk+\ell$.
+Substituting $\alpha=1/(1+q)$ and $\alpha=1/2$, respectively, yields
+\begin{align}
+ S&\le\max\left\{\theta A(1+1/q),
+ \sqrt{[\theta A(1/q+2-h)-b_0 q(2-k-\ell)^2]_+}\right\},\label{eq:cat95S}\\
+ U&\le\max\left\{2\theta A,
+ \sqrt{[\theta A(1+q(2-h))-b_0(q(1-k)+1-\ell)^2]_+}\right\}.\label{eq:cat95U}
+\end{align}
+In \eqref{eq:cat95S} we weakened $-b_0(2-k-\ell)^2$ to
+$-b_0 q(2-k-\ell)^2$ using $q\le1$.
+
+\subsection{The angle bound and the rational certificate}
+
+The two comparison angles at the left endpoint are
+\[
+      2\arcsin\sqrt{(1-x_i)k}
+       \qquad\text{and}\qquad 2\arcsin\sqrt{(1-x_j)\ell}.
+\]
+For example
+$(p-X_i)/(2p)=(1-x_i)k$. Put $F=(1-x_i)k+(1-x_j)\ell$.
+Since $u\mapsto\arcsin\sqrt u$ is concave on $[0,1/2]$, the cosine
+of the angle sum is at least $\cos(4\arcsin\sqrt{F/2})=2(1-F)^2-1$.
+But $C\ge T=p'+hp$ forces this cosine to be at most
+$q(1-h^2)/2-h$ by the cosine rule. Hence
+\begin{equation}\label{eq:cat95angle}
+ F\ge B:=1-\tfrac12\sqrt{(1-h)(2+q(1+h))}.
+\end{equation}
+Here $x_i=m q(1-k)/A$ and $x_j=m(1-\ell)/A$.
+
+One more constraint is useful. Write $g=q(1-h)-U=(x_i+x_j-T)/p'$.
+If $g>0$ then neither label is clipped, so $A<q$ and
+\begin{equation}\label{eq:cat95quadratic}
+ \frac{1-\tau}{\tau} g A
+   =(q(1-k)-A)(1-\ell-A)\le(q-A)(1-A).
+\end{equation}
+Consequently $A$ is bounded above by the smaller root of the last
+quadratic with equality. That root increases with $q,\tau$ and decreases
+with $g$, by inspection on $0<A<q\le1$.
+
+The accompanying \texttt{check-envelope.py} excludes these necessary
+conditions using only integers and rational arithmetic. We detail the check
+to make the certificate reproducible. Start on the full closed unit square
+in $q,h$. The $t$ intervals have the following consecutive endpoints,
+listed by their reciprocals. Here $\infty$ denotes the endpoint zero.
+\[
+\begin{array}{ll}
+ \mathrm{I} & \infty,28,25,24,23,22,\\
+ \mathrm{II}& 36,25,20,17,16,15,14,13,12,11,10,9,8,6,5 .
+\end{array}
+\]
+Use the right endpoint for upper bounds on $t,\tau,\theta$ and the
+left endpoint for lower bounds on $m,b_0$. Use $\chi=1$ in I and its
+upper bound at the left endpoint in II, since
+$t(1+t)/(19t^2+1/72)$ decreases for $t\ge1/36$.
+
+On each box the check takes the lower bound on $B$ from the largest
+$q$ and smallest $h$. It starts with
+$A\le(1+qh)/2$ and, for $\chi<1$, $A\le qh/(1-\chi)$.
+It bounds $k,\ell$ by $1/2$, \eqref{eq:cat95transfer} and the last
+bound of \eqref{eq:cat95kle}. The following steps are repeated at most
+ten times per box.
+\begin{enumerate}
+\item Use $A\le\ell+qh$ and \eqref{eq:cat95kle} to reduce the upper
+bounds on $A,k,\ell$. Compute lower bounds on $x_i,x_j$ from
+\eqref{eq:cat95angle}. Reject the box if either exceeds $1$ or if
+the resulting upper bound on $F$ is below $B$. Otherwise use
+$S\ge B/(1-\min(x_i,x_j))$.
+\item Bound $S,U$ above by \eqref{eq:cat95S} and \eqref{eq:cat95U},
+using also $qS\le U\le S$. Reject inconsistent bounds. If the box
+has $q<1$ throughout, bound $\ell$ above by $(U-qS)/(1-q)$.
+\item Reduce the upper bound on $A$ via
+$2A\le1+q(2h-1)+U$, by adding two bounds in \eqref{eq:cat95A}.
+If the lower bound on $g$ is positive, also use
+\eqref{eq:cat95quadratic} in the form
+\[
+ A\le\frac{2q}{X+\sqrt{X^2-4q}},\qquad X=1+q+(1-\tau)g/\tau .
+\]
+\end{enumerate}
+Rejecting $A\le0$ is valid since $t>0$. Boxes touching $q=0$ omit
+bounds dividing by $q$. Each upper square root is
+$(1+\lfloor\sqrt{10^{12}u}\rfloor)/10^6$ for radicand $u$, evaluated by
+integer square root after flooring $10^{12}u$. Subtracting $10^{-6}$
+gives the lower square root in the denominator above.
+If the test has not excluded a box, divide both intervals in half and
+repeat on all four closed children. The program raises an error on an
+unresolved box at depth 16. Running \texttt{python3 check-envelope.py}
+excludes all cases in $6{,}667$ boxes of maximum depth 12.
+
+\subsection{Tight pairs}
+
+The exclusions were for weak inequalities $C\ge T$ and $d_{ij}$ at least
+the actual target, so they rule out equality as well as violation when
+$p>0$. The only possibilities left are opposite clipped labels at diameter
+and the anchor case with $s_j=m=m_*$ and $x_j=1/2$.
+All such third sites coincide. Indeed the symmetric test with masses
+$c,c,z$ in the transfer argument is then tight, and splitting its positive
+third mass between two distinct such sites would strictly increase its value.
+
+If this third site exists, transfer a mass $\lambda$ from the nearer
+endpoint to any label $i$ in that tight test. The triangle inequality
+gives a lower bound $-(r_i+s_i)$ for the change of its distance to
+the third site relative to the endpoint. Dividing by $4\lambda$ and
+letting $\lambda$ decrease to zero gives
+$(2c-z)s_i\le z r_i$, or $s_i\le\tau r_i$.
+For an opposite clipped pair \eqref{eq:cat95ptol} now bounds the distance by
+\[
+ 1-r_i-r_j+2r_ir_j+s_i+s_j+2s_i s_j
+ \le 1-\bigl(1-\tau-(1+\tau^2)m\bigr)(r_i+r_j).
+\]
+The coefficient in parentheses is positive since here $m=m_*$ and
+$t\le1/22$. Thus tight diameter pairs use only the two chosen sites.
+This proves Lemma~\ref{lem:cat95cut}.

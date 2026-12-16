@@ -1,0 +1,298 @@
+\section{Uniform accuracy without a cut gap}\label{sec:remainder}
+
+The next result removes $g$ altogether. The normalization now uses the full mass test. A three-block partition captures the entire correction on the scale $b^2/W$, even if the graph has many nearly optimal cuts and the best partition need not be induced by a free set.
+
+\begin{thm}[Sharp error order]\label{thm:remainder}
+For every finite weighted graph,
+\begin{equation}\label{eq:remainder}
+       0\le A_\infty-L_3\le 4096\,\frac{b^{5/2}}{W^{3/2}}.
+\end{equation}
+There are connected weighted graphs on one fixed $29$-vertex support, with $b/W\to0$, for which
+\[
+                A_\infty-L_3\ge c\,\frac{b^{5/2}}{W^{3/2}}
+\]
+with $c=1/320$ for all sufficiently large members of the family. In these examples $L_3$ equals the semidefinite maximum cut bound
+\[
+ \mathrm{SDP}=\max_{\|v_i\|=1}\sum_{ij} w_{ij}\frac{1-\langle v_i,v_j\rangle}{2},
+\]
+where the vectors are in a common Euclidean space. The same lower bound and equality $L_3=\mathrm{SDP}$ hold on a sequence of connected simple unweighted graphs. The witnessing distances lie in a product of a finite CAT$(0)$ cube complex and a Euclidean plane.
+\end{thm}
+
+In particular, assuming \eqref{eq:inputs}, the upper bound applies to $\Gamma_K-L_3$ uniformly in the graph, weights and field. The lower examples are for the geometric relaxation. We do not know that their tables are spectral.
+
+\subsection{How many mass tests are needed?}\label{sec:howmany}
+
+There is a uniform refinement for finite support sizes. Introduce the kernel
+\[
+             K(x,y)=\min(x,y)-xy,\qquad 0\le x,y\le1 .
+\]
+It is positive semidefinite since it is the covariance of the indicators $\one_{\{U\le x\}}$ for one uniform random variable $U$. On a finite list of positions $x_i$, write $K_{ij}=K(x_i,x_j)$. Define
+\begin{equation}\label{eq:Delta}
+ \Delta_h=\sup\{(\alpha^\top y)^2-\alpha^\top K\alpha\}.
+\end{equation}
+The supremum ranges over all finite lists, all laws $\alpha$ on their indices, and all vectors $y\ge0$ satisfying
+\[
+           (\nu^\top y)^2\le\nu^\top K\nu
+              \quad\text{for all laws $\nu$ on at most $h$ indices}.
+\]
+In particular $\Delta_\infty=0$.
+
+\begin{thm}[Cost of restricting the mass tests]\label{thm:finite}
+Let $h\in\{1,2,\ldots\}\cup\{\infty\}$ and $k=h+2$. For every graph with $b>0$,
+\begin{equation}\label{eq:deltaall}
+ \frac{W(A_k-L_3)}{b^2}\le\Delta_h+4096\sqrt{b/W}.
+\end{equation}
+The limiting constant is exact. For each fixed finite $h$,
+\begin{equation}\label{eq:deltaexact}
+ \limsup_{0<b/W\to0}\frac{W(A_k-A_\infty)}{b^2}
+ =\limsup_{0<b/W\to0}\frac{W(A_k-L_3)}{b^2}
+ =\Delta_h .
+\end{equation}
+The lower bounds already hold on weighted books, unions of triangles with one common edge. The four-label constant is $\Delta_2=0.02068705\ldots$ with an exact expression in Theorem~\ref{thm:fourmass}. Moreover,
+\[
+        \Delta_1=\frac1{2(\exp(2)-1)},\qquad
+        \Delta_h\le\frac1{12h^2},\qquad
+        \lim_{h\to\infty} h^2\Delta_h=\frac1{12}.
+\]
+\end{thm}
+
+We prove \eqref{eq:deltaall} here. This also proves the upper bound in Theorem~\ref{thm:remainder}. Section~\ref{sec:books} gives the one-dimensional argument and matching books. Appendix~\ref{sec:fourmass} treats $\Delta_2$.
+
+\subsection{Replacing the table by a random tree}
+
+We use Wang et al.'s two-tree theorem \cite[Theorem 4, pp.~9--10]{Wang} only for a single tree. For any tree distance table its weighted score is at most $L_3$ times its full mass bound $C_\infty$. This is a metric inequality independent of tensor rank. We replace each label at random by a point of one common tree. A distribution on uncut edges determines the branch lengths of the tree. The randomization compensates for short distances between nearby branches.
+
+Write $\lambda=b/W$. For $\lambda\ge1/17$ the estimate follows from $A_k-L_3\le b$. For $2^{-20}\le\lambda<1/17$ we cannot assume four-site tests when $k=3$. Use \eqref{eq:isolated} through \eqref{eq:t20}, which require only Ptolemy and three-site tests and do not use $H$ or $g$. For $P>M$ they give $t\le1/5$ and $P/D-M\le\alpha b-(1-\alpha)f\le\alpha b$, whence
+\[
+ P-M\le -Mt^2+\frac{2t}{1-2t}b\le\frac{25b^2}{9M}<3b^2/W
+\]
+by maximizing the quadratic with $2/(1-2t)\le10/3$. This suffices since $4096\sqrt\lambda\ge4$.
+
+Henceforth let $0<\lambda<2^{-20}$ and $P>M$. Use the notation of Section~\ref{sec:diameter}. The derivation through Lemma~\ref{lem:rough} used only three-site mass tests. In particular $0<t\le3\lambda$, $f+\sum wE\le3tb$ and $s_i\le1.5t\sqrt{r_i}$. Use the positions $x_i$ in the kernel $K$. Assign the mass $w_{ij}U_{ij}/(b+f)$ of each edge to the endpoint of larger $r$, breaking ties arbitrarily. This defines a law $\alpha$. Write
+\[
+           J=\alpha^\top K\alpha,\qquad m_0=\alpha^\top s/t .
+\]
+
+\begin{lem}\label{lem:projection}
+We have $m_0^2-J\le\Delta_h+3\sqrt t$.
+\end{lem}
+\begin{proof}
+For a law $\nu$ on at most $h$ labels, combine it with the two anchors as in \eqref{eq:joint}, which is valid for this support. Since $d_{ij}\ge|x_i-x_j|$,
+\[
+        \bar x(1-\bar x)-\tfrac12\nu^\top d\nu\le\nu^\top K\nu .
+\]
+If $\bar s\ge\theta$, take $z=\theta/(2\bar s)$ to obtain
+\[
+ (\bar s/t)^2\le D^{-1}(\bar s+\nu^\top K\nu)\le\nu^\top K\nu+2t .
+\]
+For $\bar s<\theta$ the final inequality follows from $\theta=t^2/D$. Consequently $y_i=(s_i/t-\sqrt{2t})_+$ is admissible in \eqref{eq:Delta}. To see this apply the last estimate after restricting $\nu$ to the positive coordinates of $y$ and renormalizing, then use entrywise nonnegativity of $K$. Since $m_0\le1$, subtracting $\sqrt{2t}$ costs at most $3\sqrt t$ in the square of the mean.
+\end{proof}
+
+\begin{lem}\label{lem:tree}
+Define a tree on the unit interval with a separate branch for each $i$ with $r_i\ge\lambda$. Attach its branch at $x'_i$ with length $s_i'$, where
+\[
+             s_i'=\lambda(K\alpha)_i,\qquad
+             x_i'=s_i'+(1-2s_i')v_i .
+\]
+The table $T$ on these tips and the two interval endpoints satisfies
+\[
+                C_\infty(T)\le1+\frac{\lambda^2 J}{1-10\sqrt\lambda}.
+\]
+\end{lem}
+\begin{proof}
+The formulas for $s_i',x_i'$ apply to all labels, including the anchors, and $s_i'\le\lambda r_i$. On the retained labels
+\[
+ |x_i'-x_i|\le s_i'+s_i\le5\sqrt\lambda\,r_i .
+\]
+Thus $K(x_i',x_j')\ge(1-10\sqrt\lambda)K_{ij}$, by its product formula. For a law $\nu$ on the tips and endpoints use $T_{ij}\le|x_i'-x_j'|+s_i'+s_j'$ and $\bar x'(1-\bar x')\le1/4$. Then
+\[
+ 2\nu^\top T\nu\le1-4(1-10\sqrt\lambda)\nu^\top K\nu+4\lambda\nu^\top K\alpha .
+\]
+Cauchy--Schwarz for $K$ and completing the square give the bound.
+\end{proof}
+
+Keep the tip with probability $1-z_i$, where
+\[
+ z_i=\begin{cases}
+       1 & r_i<\lambda,\\
+       \min(1,10\sqrt{s_i/r_i}+5\lambda)&r_i\ge\lambda .
+     \end{cases}
+\]
+Otherwise send the label to endpoint $1$ with probability $v_i$ and to endpoint $0$ with probability $1-v_i$. Choices are independent across labels. Let $\widehat T_{ij}$ be the random distance. Each outcome satisfies the bound of Lemma~\ref{lem:tree}, since repetitions of the endpoints just merge masses.
+
+\begin{lem}\label{lem:treecost}
+The score of this random tree satisfies
+\[
+        P/D\le\E P(\widehat T)+2(b+f)(t m_0-\lambda J)+200 b\lambda^{3/2}.
+\]
+\end{lem}
+\begin{proof}
+For a fixed edge $ij$, if neither tip is kept the conditional expected distance is $V_{ij}$. With just the first kept it is $V_{ij}+2s_i'U_{ij}$. With both kept the distance is
+\[
+ V_{ij}+2(s_i'+s_j')U_{ij}+(4V_{ij}-2)s_i's_j'-2K(x_i',x_j')
+\]
+by expansion of $|x_i'-x_j'|+s_i'+s_j'$. We have
+\[
+             2(1-z_i)(1-z_j)K(x_i',x_j')\le E_{ij}.
+\]
+Indeed if both can be kept set $\eta=\max(s_i/r_i,s_j/r_j)\le4.5\sqrt\lambda<1/100$. Then $K(x_i',x_j')\le(1+\eta+\lambda)^2 K_{ij}$, and
+\[
+ (1-10\sqrt\eta-5\lambda)(1+\eta+\lambda)^2\le 1-4\sqrt\eta.
+\]
+Apply Lemma~\ref{lem:compare} and $Q_{ij}-|x_i-x_j|=2K_{ij}$. If either label cannot be kept, Ptolemy suffices.
+
+On each edge let $i$ be the endpoint assigned its mass in $\alpha$. Comparing the four outcomes with \eqref{eq:basicround} gives
+\begin{equation}\label{eq:treeerror}
+ d_{ij}-\E\widehat T_{ij}\le
+  2(s_i-s_i'+z_i s_i'+s_j)U_{ij}+4s_i s_j+2s_i's_j'.
+\end{equation}
+The terms $2(s_i-s_i')U_{ij}$ give the displayed main term of the lemma after summation. For the errors, $z_i s_i'\le22\lambda^{3/2}$ by $s_i'\le\lambda r_i$ and $s_i\le4.5\lambda\sqrt{r_i}$. If $r_j<\lambda$ then $2s_j\le9\lambda^{3/2}$. Otherwise $r_j U_{ij}\le 2K_{ij}$, since on opposite shores $U_{ij}\le2r_i$ and on the same shore $2K_{ij}\ge r_j$. Hence
+\[
+                  2s_j U_{ij}\le13\sqrt\lambda\,E_{ij}
+\]
+by Lemma~\ref{lem:compare}. Finally, the proof of Lemma~\ref{lem:rough} gives $\sum w s_i s_j\le10t^2 b$. We have $\sum w s_i's_j'\le5\lambda^2 b$ from $r_i\le U_{ij}+s_i$, $s_i\le t$ and $Wt\le3b$. Using $f+\sum w E\le9\lambda b$, the sum of all errors is bounded by
+\[
+   \big[53(1+9\lambda)+13\cdot9+370\sqrt\lambda\big]b\lambda^{3/2}
+             \le200b\lambda^{3/2}.
+\]
+\end{proof}
+
+By the tree theorem, Lemmas~\ref{lem:tree} and \ref{lem:treecost} give
+\begin{align*}
+ P-L_3
+ &\le -L_3t^2+\frac{D L_3\lambda^2J}{1-10\sqrt\lambda}
+                 +2D(b+f)(t m_0-\lambda J)+200 b\lambda^{3/2}\\
+ &\le -Wt^2+2bt m_0-b\lambda J+225 b\lambda^{3/2}\\
+ &\le b\lambda(m_0^2-J+225\sqrt\lambda).
+\end{align*}
+For the second line use $M\le L_3\le W$, $J,m_0\le1$, $t\le3\lambda$, $f\le9\lambda b$ and $(1-10\sqrt\lambda)^{-1}\le1+11\sqrt\lambda$. Apply Lemma~\ref{lem:projection} to get \eqref{eq:deltaall}.
+
+\subsection{Why the exponent is sharp}
+
+The construction uses a second graph on the labels near the midpoint. Its edges, together with diagonal mass, give a positive semidefinite matrix, so averaging a triangle metric over those edges gives no advantage over independent sampling. A cubical CAT$(0)$ metric gives a strict advantage. The factor $\sqrt{b/W}$ arises from the radius available at the midpoint.
+
+\begin{lem}\label{lem:middle}
+There exist a finite CAT$(0)$ cube complex with points $u_1,\ldots,u_n$ at distance one from a point $o$, and a symmetric entrywise nonnegative positive semidefinite matrix $A$ of total sum one with all row sums positive, such that, for $d^0_{ij}=d(u_i,u_j)$,
+\[
+       e:=\sum_{i,j} A_{ij}d^0_{ij}
+                   >q:=\max_{\nu\text{ probability}}\nu^\top d^0\nu .
+\]
+\end{lem}
+\begin{proof}
+For a simple graph $C$ on $n$ vertices take the union of the coordinate cubes $[0,1]^S$ for independent sets $S$ of $C$, with omitted coordinates zero, and use the intrinsic length metric. This complex contracts to the origin. At the vertex corresponding to an independent set $S$, the link is the join of a simplex of deletions with the independence complex on possible additions. It is flag, so the complex is CAT$(0)$ by Gromov's link condition \cite[II.5.20]{BH} and the Cartan--Hadamard theorem.
+
+Use the origin and the coordinate unit vectors. Two distinct vectors have distance $\sqrt2$ on a nonedge, since they share a square, and distance $2$ on an edge. In the latter case projection onto their coordinates maps the complex into the union of the two axes and cannot increase path length. 
+
+We use the Schläfli graph \cite{Schlafli}, with the following elementary description. On $\mathbb F_2^6$ take
+\[
+ Q(x)=\sum_{i=1}^3 N(x^{(i)}),\qquad
+ \beta(u,x)=Q(u+x)-Q(u)-Q(x).
+\]
+Here $x^{(1)},x^{(2)},x^{(3)}\in\mathbb F_2^2$ are the three coordinate pairs and $N(a,b)=a^2+ab+b^2$ is one on every nonzero pair. Use the nonzero vectors with $Q=0$, joining $u,v$ when $\beta(u,v)=1$. The polar form $\beta$ is nondegenerate and $\sum_x(-1)^{Q(x)}=(-2)^3=-8$. Translation by $u$ thus gives
+\[
+     \sum_{Q(x)=0}(-1)^{\beta(u,x)}=32\one_{\{u=0\}}-4(-1)^{Q(u)}.
+\]
+Consequently there are $27$ vertices, each of degree $16$. For distinct $u,v$, expanding the two neighbor indicators using this identity gives $10$ common neighbors if adjacent and $8$ otherwise. Hence the adjacency matrix $B$ satisfies
+\[
+                   B^2=8I+2B+8\one\one^\top,
+\]
+with eigenvalues off the constants in $\{4,-2\}$. A clique of size $k$ has pairing matrix $\one\one^\top-I$ over $\mathbb F_2$, of rank at least $k-1$ and at most $6$. A clique of size $7$ would span the whole space and its vector sum would pair to zero with every member, hence vanish. Yet $Q$ of that sum is $\binom72=1$ in $\mathbb F_2$. Thus all cliques have size at most six.
+
+Take $A=(B+2I)/(27\cdot18)$, giving $e=16/9$. For any law $\nu$, write $z=\|\nu\|^2$. Projection off the constants and the clique bound give respectively
+\[
+        \nu^\top B\nu\le 4/9+4z,\qquad \nu^\top B\nu\le5/6 .
+\]
+The second is the Motzkin--Straus bound \cite{MS}. In a maximizing law of smallest support two nonadjacent support vertices could be merged onto the better of the two without decrease. On a clique use Cauchy--Schwarz. Now
+\[
+  \nu^\top d^0\nu\le\sqrt2(1-z)+(2-\sqrt2)\min(4/9+4z,5/6).
+\]
+The right side peaks at $z=7/72$. Therefore
+\[
+              q\le\frac{120+5\sqrt2}{72},\qquad
+              e-q\ge\frac{8-5\sqrt2}{72}>0 .
+\]
+\end{proof}
+
+\begin{cor}[A small geometric obstruction]\label{cor:schlafli}
+On the unweighted $27$-vertex Schläfli graph $C$,
+\[
+              A_\infty(C)\ge\frac{216\cdot72}{120+5\sqrt2}>
+                 \frac{243}{2}=\mathrm{SDP}(C)=L_3(C).
+\]
+\end{cor}
+\begin{proof}
+Scale the preceding metric by $1/(2q)$. Every one of the $216$ edges has scaled length $1/q$. Conversely, for unit vectors with Gram matrix $X$ the semidefinite objective is $108-\operatorname{tr}(BX)/4$. Use $B\succeq-2I$ and $\operatorname{tr}(X)=27$.
+
+Each vertex has one zero coordinate pair and two nonzero pairs. Partition by the position of the zero pair. Between two distinct groups, adjacency means that the entries in the one common nonzero position are different. Hence each vertex has six neighbors in each of the other two groups. The three crossing weights are $54,54,54$, giving $U(54,54,54)=243/2$. This proves both equalities since $L_3\le\mathrm{SDP}$ as explained in Section~\ref{sec:examples}.
+\end{proof}
+
+This gives a negative answer to the first geometric comparison suggested by Tomar \cite[Section 10.2, pp.~57--58]{Tomar}. It shows that CAT$(0)$ realization and the quadratic tests alone do not imply the spectral SDP conjecture \cite[Problem 8.1, p.~147]{Zhou}. Tomar's comparison for distances of negative type \cite[Theorem 8.18, p.~35]{Tomar} is consistent with this obstruction. The example gives no conclusion for actual spectral points.
+
+\para{Relation to the companion paper.}
+The Schläfli example and its two-distance table are shared with \cite{LongEdges}, which gives a two-dimensional cone realization and develops the expander problem. Both descriptions use the same strongly regular graph with parameters $(27,16,10,8)$, unique by Seidel \cite{Schlafli}. Here we also identify an optimal three-block partition and use the table to obtain a sharp error rate arbitrarily close to bipartiteness. The proofs are independent of the companion paper.
+
+\subsection{Moving the obstruction close to a maximum cut}
+
+Write $m=A\one$ and take the following graph depending on $L\to\infty$.
+\begin{itemize}
+\item Join the anchors by an edge of weight $L$.
+\item Join each middle vertex $i$ to each anchor by an edge of weight $m_i$.
+\item On distinct middle vertices use weights $w_{ij}=A_{ij}/L$, counting each unordered edge once.
+\end{itemize}
+Then $W=L+2+O(L^{-1})$ and $M=L+1+O(L^{-1})$. We claim
+\begin{equation}\label{eq:Lexact}
+                         L_3=\mathrm{SDP}=K:=L+1+1/(4L).
+\end{equation}
+Putting all middle labels in the third block attains this. Conversely take any three-block placement with a triangle metric $\rho$ of mass budget at most one. The difference $A-mm^\top$ is positive semidefinite by Cauchy--Schwarz for $A$, and has zero row sums. Thus
+\[
+                    \sum_{i,j}A_{ij}\rho_{ij}\le\sum_{i,j}m_i m_j\rho_{ij}
+\]
+on the middle labels, since every triangle metric is a nonnegative sum of cuts and each cut has nonpositive pairing with $A-mm^\top$. Making this replacement in the score gives exactly $2K\mu^\top\rho\mu$ for masses $L/(2L+1)$ at each anchor and $m_i/(2L+1)$ at each middle vertex. This is at most $K$, so the three-site realization in Section~\ref{sec:threeboundary} proves $L_3=K$.
+
+The same argument applies to any SDP table $\rho_{ij}=(1-\langle v_i,v_j\rangle)/2$. Its pairing with $A-mm^\top$ is nonpositive by positive semidefiniteness of the Gram matrix, and $2\mu^\top\rho\mu=1-\|\sum\mu_i v_i\|^2\le1$. Thus $\mathrm{SDP}\le K$. Conversely, with $s=1/(2L)$ give the anchors unit vectors $(\pm\sqrt{1-s^2},-s)$ and the middle labels $(0,1)$. The score is $K$, proving \eqref{eq:Lexact}.
+
+Now put
+\[
+ r=\frac{49}{100\sqrt L},\qquad a=\sqrt{1-2qr},\qquad
+ t=\frac a{2L},\qquad D=1-t^2,\qquad R=\frac{1+at}{2}.
+\]
+In the product of the cube complex scaled by $r$ and $\R^2$, take anchors $(o,\pm D/2,0)$ and middle labels $(u_i,0,\sqrt{R^2-D^2/4-r^2})$. The radicand is positive for large $L$ since $L(R^2-D^2/4)\to1/4$. All middle labels have distance $R$ to either anchor. With total middle mass $z$, the mass test is at most
+\[
+    D(1-z)^2+4Rz(1-z)+2qr z^2=1-\bigl(t-(a+t)z\bigr)^2 .
+\]
+The score of this feasible table is
+\[
+          LD+2R+\frac{er}{2L}=K+\frac{(e-q)r}{2L}.
+\]
+The support is fixed and connected. Since $b\to1$ and $W/L\to1$,
+\[
+       \liminf_{L\to\infty}\frac{W^{3/2}(A_\infty-L_3)}{b^{5/2}}
+          \ge\frac{49(e-q)}{200}\ge\frac{49(8-5\sqrt2)}{14400}>\frac1{320}.
+\]
+This proves the weighted lower bound.
+
+\begin{ex}[A finite witness]\label{ex:29}
+Set $L=64$. Each of the $54$ spokes weighs $1/27$ and each of the $216$ middle edges weighs $1/31104$. Here $W=66+1/144$ and $M\ge65$, so $M/W>98\%$. The three-block value is $65+1/256$. In the placement use $q_*=53/30>q$ instead of $q$, $a=9/10$ and $r=57/1060$. Then $a^2=1-2q_*r$, $R^2-D^2/4>r^2$ and the same mass bound holds. The score exceeds $L_3$ by precisely
+\[
+                     \frac{(16/9-53/30)r}{128}=\frac{19}{4070400}.
+\]
+\end{ex}
+
+\subsection{A simple unweighted lift}
+
+We use the consistent representatives argument of Wang et al. \cite[Proposition 7, p.~11]{Wang}. We give the coupling explicitly to ensure no sparsification error at the scale in Theorem~\ref{thm:remainder}.
+
+Let $L$ be a positive integer and $N=162L$. Replace each anchor by an independent set of $N$ vertices. Tag the first set equally by $c\in\mathbb F_3$ and the second equally by $v=(v_0,v')\in\mathbb F_3\times\mathbb F_3^3$. Join these two sets completely. Index the $27$ middle vertices arbitrarily by $i\in\mathbb F_3^3$, and replace each by the $18$ vertices
+\[
+                 (t,c,u)\in\{0,1\}\times\mathbb F_3\times\mathbb F_3.
+\]
+Join such a vertex to first-anchor vertices tagged $c$, and to second-anchor vertices tagged $v$ with $u=v_0+i\cdot v'$. For every middle edge $ij$ join copies precisely when their $t,c$ agree. This graph is simple and connected. The three kinds of edge counts per original pair are
+\[
+                N^2,\qquad 6N,\qquad 54.
+\]
+Thus every original weight has been multiplied by $S=26244L$ in the counts.
+
+Choose one representative from each anchor set independently and uniformly, with tags $c,v$. Choose one independent fair bit $t$. Use the middle representative $(t,c,v_0+i\cdot v')$ at $i$. For every original edge the selected pair is uniform among the edges above it. For the middle pairs this uses linear independence of the forms $v_0+i\cdot v'$ and $v_0+j\cdot v'$ when $i\ne j$.
+
+Consequently the cut value, the SDP value and $A_\infty$ of the lift equal $S$ times the corresponding original values. For the upper bounds restrict any feasible placement to the random representatives and average, and for the lower bounds use the original placement on whole sets of copies. The same argument applies to $L_3$ by using an optimizing triangle table for a fixed partition, which is a tree metric as in Section~\ref{sec:examples}. The tree theorem bounds its score on each sample. Thus $W,b$ and the separation all scale by $S$, proving Theorem~\ref{thm:remainder}.
+

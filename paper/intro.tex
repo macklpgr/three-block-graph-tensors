@@ -1,0 +1,170 @@
+\section{An exact formula from the optimal cuts}\label{sec:intro}
+
+Flattening a graph tensor across a maximum cut gives a lower bound
+on its asymptotic rank. Grouping the vertices into three blocks can
+improve this bound. For a graph close to bipartite, which vertices
+belong in the third block? We show that, past an explicit threshold,
+one reads them off from the maximum cuts. They are vertices that can
+switch sides independently. The proof determines every optimizer of
+a geometric relaxation. The tensor consequence uses the external
+results specified in Section~\ref{sec:tensor}.
+
+\subsection{The geometric problem}
+
+All graphs are finite, undirected and loopless, with nonnegative real weights. We count each edge once, combine parallel edges and omit zero-weight edges. Write
+\[
+ W=\sum_{ij}w_{ij}>0,\quad M=\max_{c:V\to\{0,1\}}\sum_{ij}w_{ij}\one_{\{c_i\ne c_j\}},
+ \quad b=W-M,\quad d_i=\sum_j w_{ij}.
+\]
+The symbol $d_i$ denotes a weighted degree. We use $\rho_{ij}$ and later $d_{ij}$ for distances. When $b>0$ let $g$ be any number in $(0,b]$ such that every cut below $M$ has weight at most $M-g$. Write $g_{\max}$ for the largest such $g$.
+
+A set $S$ is \emph{free} if some fixed coloring off $S$ makes every coloring of $S$ optimal. Put
+\begin{equation}\label{eq:H}
+                  H=\tfrac12\max_{S\text{ free}}\sum_{i\in S}d_i .
+\end{equation}
+The empty set is free. On a free set the mixed difference of the cut value at two bits vanishes, so no two members are adjacent. Each member has half its incident weight on each fixed shore. Thus $H\le b$. This is the free-set statistic of Wang, Cao, Li and Gao \cite[Theorem 34]{Wang}, here taken over all maximum cuts.
+
+The largest gap $g_{\max}$ gives the weakest size conditions in
+Theorems~\ref{thm:main} and~\ref{thm:fifth}. For $H<b$ the numerical
+boundary $W_*$ in \eqref{eq:threeboundary} is minimized at
+$g=\min\{g_{\max},\sqrt{b(b-H)}\}$.
+
+For example, on $K_4$ with
+weights $(3,6,3,1,2,1)$ in lexicographic edge order,
+the optimal strings with first bit zero are $0011,0110,0111$.
+Either the second or the fourth bit can be free, each of degree six.
+Thus $(W,M,H,g_{\max})=(16,12,3,4)$. Taking $g=4$ gives $W_*=17$,
+while $g=2$ gives $W_*=16$. The second alternative in
+\eqref{eq:threeboundary} also covers this example at $g=4$.
+For $H=b$ that alternative always applies.
+
+For a symmetric pseudometric $\rho$ on the labels write
+\[
+ P(\rho)=\sum_{ij}w_{ij}\rho_{ij}, \qquad
+ C_k(\rho)=2\max_{\substack{\mu\ge0,\ \sum_i\mu_i=1\\|\operatorname{supp}\mu|\le k}}
+                                     \mu^\top\rho\mu .
+\]
+We allow $k=\infty$, meaning all probability vectors. In particular $C_2$ is the diameter. The factor 2 counts the ordered-pair convention in Zhou's inequality \cite[Lemma 3.2, p.~48]{Zhou}. For $k\in\{2,3,\ldots\}\cup\{\infty\}$ let
+\begin{itemize}
+\item $A_k$ be the supremum of $P(\rho)$ with $C_k(\rho)\le1$ over distances between labels in a CAT$(0)$ space,
+\item $B_k$ be the corresponding maximum over pseudometrics satisfying Ptolemy's inequality
+\[
+             \rho_{ab}\rho_{ij}\le \rho_{ai}\rho_{bj}+\rho_{aj}\rho_{bi}
+\]
+on all quadruples.
+\end{itemize}
+In both problems different labels may coincide. We have $A_k\le B_k$ by CAT$(0)$ comparison \cite{FLS}, and $B_\infty$ is the Ptolemy--Zhou bound of \cite{Wang}. Every cut is admissible, so both bounds lie in $[M,W]$ and equal $W$ when $b=0$. The support bound restricts only the probability vectors. A single CAT$(0)$ realization must accommodate the entire table, and Ptolemy must hold on every quadruple in the second problem. Since the feasible sets shrink as $k$ increases, an upper bound and rigidity at $k$ extend to every larger support size when a full-budget table attains the bound.
+
+\begin{thm}[Sharp leading threshold]\label{thm:main}
+Suppose $b>0$ and either
+\begin{equation}\label{eq:threshold}
+                            W\ \ge\ b^2/g+2^{13} b,
+\end{equation}
+or
+\begin{equation}\label{eq:mass-threshold}
+          W\ \ge\ \max\left\{2^{13}b,\ \frac{b(b-H)}{g}+96b\sqrt{b/g}\right\}.
+\end{equation}
+Then
+\begin{equation}\label{eq:value}
+                 A_4=A_\infty=M+\frac{H^2}{4(M-H)} .
+\end{equation}
+Every maximizing table for either problem, restricted to the positive-degree labels, is obtained as follows. Take a free set attaining \eqref{eq:H} with its fixed shores. Put the two shores at $o,o'$ and the free set at $z$, with
+\begin{equation}\label{eq:shape}
+       t=\frac{H}{2(M-H)},\qquad
+       \rho_{oo'}=1-t^2,\qquad \rho_{oz}=\rho_{o'z}=(1+t)/2 .
+\end{equation}
+For $H=0$ this means just a maximum cut. Conversely every such placement, extended to isolated labels by duplicating a site, attains \eqref{eq:value}. No coefficient below one on $b^2/g$ in \eqref{eq:threshold} works uniformly with any fixed linear remainder, even on connected simple graphs with unit weights and $H>0$. More precisely, for every fixed $0\le h<1$ the leading coefficient $1-h$ of $b^2/g$ in \eqref{eq:mass-threshold} is sharp along sequences with $b/g\to\infty$ and $H/b\to h$.
+\end{thm}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small]
+\path[use as bounding box] (0,0) rectangle (446,109);
+\foreach \a/\b in {1/1,2/3,3/2,3/1,2/2}
+ \draw[slate!70,line width=.65pt] (46,{29*\a-10})--(170,{29*\b-10});
+\foreach \y in {19,48,77}{
+  \fill[sea] (46,\y) circle (3.3pt);
+  \fill[sea] (170,\y) circle (3.3pt);}
+\foreach \y/\z in {36/19,68/77}{
+ \draw[clay,line width=1pt] (46,\z)--(108,\y)--(170,\z);
+ \draw[draw=sea,fill=white,line width=1.15pt] (108,\y) circle (3.2pt);}
+\node[above,sea] at (46,87) {$o$};
+\node[above,clay] at (108,87) {$S$};
+\node[above,sea] at (170,87) {$o'$};
+\draw[->,slate] (204,48)--(231,48);
+\draw[sea,line width=1.15pt] (260,25)--node[below=4pt,ink] {$M-H$}(416,25);
+\draw[clay,line width=1pt] (260,25)--node[above left] {$H$}(338,81)--node[above right] {$H$}(416,25);
+\fill[sea] (260,25) circle (3.5pt) (416,25) circle (3.5pt);
+\draw[draw=sea,fill=white,line width=1.15pt] (338,81) circle (3.4pt);
+\node[below left,sea] at (260,25) {$o$};
+\node[below right,sea] at (416,25) {$o'$};
+\node[above=3pt,sea] at (338,81) {$z$};
+\end{tikzpicture}
+\caption{The two fixed shores and a free set. Each vertex of $S$ (open circles) sees the two shores in equal weight. On the right the labels give total edge weights between groups. The metric distances are given by \eqref{eq:shape}.}\label{fig:free}
+\end{figure}
+
+For the lower bound, put the sites in the Euclidean plane. With mass $u$ on the third site the largest value of $2\mu^\top\rho\mu$ occurs with the other two masses equal and is
+\begin{equation}\label{eq:three}
+     (1-t^2)(1-u)^2+2(1+t)u(1-u)=1-(t-(1+t)u)^2 .
+\end{equation}
+The weight across the fixed shores is $M-H$ and the other two crossing weights are $H,H$. The score is
+\begin{equation}\label{eq:profile}
+        (M-H)(1-t^2)+H(1+t)=M+Ht-(M-H)t^2 .
+\end{equation}
+Maximizing gives \eqref{eq:shape} and \eqref{eq:value}. The work is to exclude more general placements. The coefficient $2^{13}$ in the linear term is chosen for transparent estimates. For $H=0$ we obtain the exact threshold $W\ge b^2/g+3b+g$ once $b/g\ge1024$, even for the four-point Ptolemy relaxation (Theorem~\ref{thm:isolatedexact}). For the four-label problem Proposition~\ref{prp:next} shows that the $b\sqrt{b/g}$ remainder in \eqref{eq:mass-threshold} is necessary in general. Testing one more label changes the answer. Theorem~\ref{thm:fifth} gives the same value and rigidity for $A_5$ and $A_\infty$ when
+\[
+             W\ge b(b-H)/g+8192b .
+\]
+Its remainder has optimal order even along sequences with $H/b\to1$ and $H<b$. The proof matches pairs of vertices that cannot be simultaneously free, then tests each pair together with a third vertex and the two diameter endpoints. The optimal linear coefficient for $A_\infty$ when $0<H<b$ remains open.
+
+\subsection{Application to tensor rank}\label{sec:tensor}
+
+For each edge $ij$ take the tensor $\sum_{a=1}^{N_{ij}} e_a\otimes e_a$ between its endpoints, and group all incident factors at each vertex. Take $N_{ij}=2^{\floor{n w_{ij}}}$. Over a fixed field $K$ write $\Gamma_K$ for the limit of the base-two logarithm of the tensor rank divided by $n$. We follow \cite[Section 2.1, pp.~5--6]{Wang}. As in \cite[(2.6), p.~6]{Wang}, the three-block number $L_3$ is the maximum, over all maps of vertices to three groups, of
+\begin{equation}\label{eq:U}
+ U(x,y,z)=x+y+\frac{[(x+y)z-xy]_+^2}{4xyz}
+ \qquad (x\ge y\ge z>0),
+\end{equation}
+where $x,y,z$ are the sorted crossing weights, $[a]_+=\max(a,0)$ and $U(x,y,0)=x+y$.
+
+\para{External inputs.}
+We use the three-block restriction and spectral representation of \cite[Lemma 1 and Proposition 3, pp.~7--8]{Wang}, including the CAT$(0)$ realization in the proof of Proposition 3. They give, over every field,
+\begin{equation}\label{eq:inputs}
+                 M\le L_3\le\Gamma_K\le A_\infty\le B_\infty.
+\end{equation}
+Grouping the factors and fixing the internal indices leaves a rectangular matrix multiplication tensor. The three logarithmic dimensions divided by $n$ tend to $x,y,z$ because rounding costs less than one bit per edge. Its rank is at least its asymptotic rank, so the all-fields identity in \cite{Rect} gives the lower bound by homogeneity and continuity of $U$. On the other side, spectral duality writes the exponent as a maximum of weighted sums of binary wire prices. Their zero-distance quotient embeds in a CAT$(0)$ space by \cite[Corollary 3.4 and Theorem 4.3]{Eucl}, and they satisfy the full quadratic budget \cite{ZhouOld,Zhou}. We take these preprint results as assumptions for the tensor applications.
+The geometric comparison $L_3\le A_\infty$ also follows directly from
+the triangle realization in Section~\ref{sec:threeboundary}. All statements
+about $A_k,B_k$ are independent of the tensor inputs.
+
+\begin{cor}\label{cor:tensor}
+Assume $b>0$, the spectral and rectangular inputs above, and either \eqref{eq:mass-threshold} or \eqref{eq:fifth}. Then over every field,
+\[
+             \Gamma_K=L_3=M+\frac{H^2}{4(M-H)} .
+\]
+On the nonisolated labels, any maximizing wire table has the form \eqref{eq:shape}. In particular the formula holds eventually in every family of integer-weighted graphs with $W\to\infty$ and $\limsup b/\sqrt W<1$. For integer weights it suffices more generally that $b=o(W)$ and $\limsup b(b-H)/W<1$.
+\end{cor}
+\begin{proof}
+For $H>0$ use $U(M-H,H,H)$, and for $H=0$ use a cut. Apply Theorem~\ref{thm:main} or~\ref{thm:fifth} and \eqref{eq:inputs}. In the integer case take $g=1$ whenever $b>0$. Bipartite graphs give $\Gamma_K=W$ directly.
+\end{proof}
+
+\para{Relation to earlier results.}
+Wang, Cao, Li and Gao \cite[Theorem 34 and Corollary 35, pp.~35--37]{Wang} consider large weights on one edge or a fixed bipartite set of edges. They obtain the exact eventual value of $L_3$, the leading correction for $\Gamma_K$, and eventual equality with the maximum cut when $H=0$. Their formula for $H$ in the residual graph is exactly \eqref{eq:H} once all heavy edges are forced across the cut. The new assertions are exactness at positive $H$, a uniform threshold independent of a distinguished heavy edge, and rigidity of every maximizing table on nonisolated labels. For $L_3$ itself, Theorem~\ref{thm:threeboundary} gives the finer condition
+\[
+             W\ge b(b-H)/g+3b+g\qquad\text{or}\qquad b(b-H)\le g^2 .
+\]
+At the weight boundary an asymmetric partition can tie the free-set
+partition. A graph on just four vertices realizes both partitions as
+optimal full-budget tables.
+
+\subsection{Bounds without a cut gap}
+Even if $g$ is arbitrarily small, three blocks still capture the first correction to the cut. Theorem~\ref{thm:remainder} gives
+\[
+                   0\le A_\infty-L_3\le4096 b^{5/2}/W^{3/2}
+\]
+and constructs a fixed graph of varying weights on which the order is attained. We round the whole table to a random tree, then apply the tree inequality of \cite[Theorem 4]{Wang}. This upper bound therefore transfers to $\Gamma_K-L_3$ under \eqref{eq:inputs}. The lower example is a $29$-vertex graph. Here the semidefinite maximum cut bound also equals $L_3$. A separate lift gives connected simple unweighted examples. The underlying $27$-vertex Schläfli graph by itself disproves the proposed geometric comparison $A_\infty\le\mathrm{SDP}$ \cite[Section 10.2, p.~57]{Tomar}.
+
+A six-point product of trees already separates the geometric bound from $L_3$ in \cite[Section 9.2, p.~40]{Wang}. Tomar \cite[Theorem 8.15, pp.~32--34]{Tomar} gives an unweighted seven-vertex example. Jiang \cite[Theorem 1, pp.~1--2]{Jiang} proves a strict gap even between the relaxation and the tensor exponent on a weighted six-vertex graph, with a product-of-tripods witness. Our results quantify the worst geometric error as $b/W\to0$ and separate it from the semidefinite bound in that regime. They do not settle either spectral question in \cite[Problems 8.1--8.2]{Zhou}.
+
+How many labels should be tested at a time? For $k=h+2$ let the cut deficit tend to zero relative to $W$. Theorem~\ref{thm:finite} determines the largest possible limiting value of $W(A_k-A_\infty)/b^2$ by an approximation problem on the line. It is $1/[2(\exp(2)-1)]$ for triples, $0.02068705\ldots$ for four labels, and asymptotic to $1/(12h^2)$ as $h$ grows. The extremal examples require just one edge deletion to become bipartite. They separate restricted tests from full ones even for tree distances.
+
+\para{Role of the hypotheses.} With Ptolemy in place of curvature, \eqref{eq:value} still follows at the larger threshold $2^{25}b^2/g$ by a separate argument verified in Lean. If $H=0$, the much smaller $b^2/g+16b$ suffices even there. When $g$ is small, the excess over the free-set value can be much larger. Appendix~\ref{sec:cat95} proves the sharp CAT$(0)$ bound $M+b^2/[4(W-2b)]$ for $M\ge19W/20$. The same numerical bound for the full Ptolemy problem was obtained in \cite[Theorem 23, p.~25]{Wang} with a fractional odd-cycle packing of weight $b$ and a length restriction on the packed cycles. Our result uses no packing and classifies equality. In particular, if $H=b$ then a maximizing free set gives weights $W-2b,b,b$ between the three groups. Hence \eqref{eq:value} holds already for $W\ge20b$ in this endpoint case. Section~\ref{sec:support} computes the larger sharp asymptotic constants for the Ptolemy relaxations. These results do not settle \cite[Conjecture 39, p.~39]{Wang} for arbitrary weights with two edge deletions.

@@ -1,0 +1,335 @@
+\section{The three-block threshold and sharp examples}\label{sec:examples}
+
+\subsection{A finite threshold for the three-block value}\label{sec:threeboundary}
+
+A partition into three blocks gives three cuts by merging two blocks.
+The best merger may fall short of $M$. If it reaches $M$, the next
+merger either ties it or loses at least $g$. We compare these cases
+before imposing any size condition on $W$.
+
+\begin{thm}[Three-block transition]\label{thm:threeboundary}
+Let $b>0$. Write $E=0$ if $M\le2g$. If $M>2g$, put
+\begin{equation}\label{eq:asym}
+ r=\min\{b,M/2-g\},\qquad X=M-r-g,\qquad
+ E=\frac{[r(r+g)-gX]_+^2}{Xr(r+g)} .
+\end{equation}
+Then
+\begin{equation}\label{eq:envelope3}
+ \frac{H^2}{M-H}\le4(L_3-M)\le
+                 \max\left\{\frac{H^2}{M-H},E\right\}.
+\end{equation}
+For every $M\ge2b+2g$ the upper bound is attained on four vertices.
+
+In particular, $L_3=M+H^2/[4(M-H)]$ if
+\begin{equation}\label{eq:threeboundary}
+ W\ge W_*:=\frac{b(b-H)}g+3b+g
+ \qquad\text{or}\qquad b(b-H)\le g^2 .
+\end{equation}
+Under either condition, if $H>0$ every maximizing partition comes
+from a maximizing free set and its fixed shores, up to permutation,
+with one possible exception. At $W=W_*$ a partition with crossing
+weights $(M-b-g,b+g,b)$ in decreasing order also maximizes.
+Such a partition has no internal weight.
+\end{thm}
+
+\begin{proof}
+Cutting a maximizing free set against its complement gives $M\ge2H$.
+Its partition with the two fixed shores has crossing weights
+$(M-H,H,H)$, proving the lower bound by \eqref{eq:U}.
+
+For any sorted triple $x\ge y\ge z$, put $\delta=M-x-y$. The two
+best mergers have weights $x+y$ and $x+z$. Thus $\delta$ is zero
+or at least $g$, and $z\le b+\delta$. For $z>0$ write
+\begin{equation}\label{eq:gain}
+  4(U-M)=\frac{[u-(y-z)]_+^2}{u}-4\delta,\qquad u=yz/x .
+\end{equation}
+The fraction is at most $u\le z$ and is taken as zero at $z=0$.
+At fixed $x+y$ and $z>0$ it decreases weakly as $y$ increases up to
+$(x+y)/2$, strictly while positive. Indeed $xy$ increases in \eqref{eq:U}.
+
+\para{Two optimal mergers.}
+If $\delta=0$ and $y=z$, fix the two blocks joined by $x$ on opposite
+shores. Assign the vertices of the third block independently to either
+shore with probability $1/2$. The expected cut weight is $M$ plus
+half the weight internal to that block. Hence the internal weight
+vanishes and every assignment is optimal, as in
+\cite[proof of Theorem 34]{Wang}. The block is free with half-degree
+$y\le H$. Its correction $y^2/[4(M-y)]$ increases strictly with $y$.
+
+\para{One optimal merger.}
+If $\delta=0$ and $y>z$, then $y-z\ge g$. For $M\le2g$ this forces
+$z=0$. Otherwise $z\le r$. For $z>0$ first decrease $y$ to $z+g$
+at fixed $x+y=M$. Now $u=z(z+g)/(M-z-g)$ increases with $z$,
+and $[u-g]_+^2/u$ increases strictly once $u>g$. Taking $z=r$ gives
+$4(U-M)\le E$, with equality at positive gain only for
+$(x,y,z)=(X,r+g,r)$.
+
+\para{No optimal merger.}
+Suppose $\delta\ge g$. For $M\le2g$ we have
+$4(U-M)\le z-4\delta<0$ since $z\le(M-\delta)/2$. For $M>2g$,
+$z\le r+\delta$ follows from $z\le b+\delta$ and
+$z\le(M-\delta)/2\le M/2-g+\delta$. Decreasing $y$ to $z$ and
+then maximizing over $z$ gives $4(U-M)\le F(\delta)$, where
+\[
+ Z(d)=\min\{r+d,(M-d)/2\},\qquad
+ F(d)=\frac{Z(d)^2}{M-d-Z(d)}-4d,\qquad g\le d\le M .
+\]
+Use the continuous value at $d=M$. On the first branch
+$F'=2v+2v^2-4\le0$ with $v=Z/(M-d-Z)\le1$.
+On the other branch $F'=-9/2$. Thus $F(\delta)\le F(g)$.
+
+Set $T=r(r+g)/X$. We have $E=[T-g]_+^2/T\ge T-2g$.
+If $X\ge r+2g$, then
+\[
+ F(g)+4g-T=\frac{(r+g)^2}{X-g}-T
+           =\frac{g(r+g)(X+r)}{X(X-g)}<2g .
+\]
+If $X<r+2g$, then
+$F(g)=(M-g)/2-4g<r-3g<T-2g$, since $T>r-g$.
+Thus $4(U-M)<E$ in either case. This proves \eqref{eq:envelope3}.
+
+\para{Comparison with the free set.}
+Only $M>2g$ needs further discussion. Put $H_c=r+g-gX/r$.
+For $H_c\le0$ we have $E=0$. Otherwise
+\[
+           M-H_c=X(r+g)/r,\qquad E=H_c^2/(M-H_c).
+\]
+If $r=b$, the inequality $H\ge H_c$ is equivalent to $W\ge W_*$.
+It also follows from $b(b-H)\le g^2$ since $M\ge2b+2g$ in this case.
+If $r<b$, then $M<2b+2g$, so either condition in
+\eqref{eq:threeboundary} implies $b(b-H)\le g^2$. Now $X=r+g$ and
+\[
+                 H\ge b-g^2/b>r-g^2/r=H_c .
+\]
+This proves the asserted value. For $H>0$, an asymmetric tie requires
+$r=b$ and $W=W_*$. Conversely, at this boundary the stated sorted
+triple gives equality by substitution. Its sum is $W$.
+The construction below proves attainability in \eqref{eq:envelope3}.
+\end{proof}
+
+\para{Realizing a three-block score.} For positive crossing weights $x\ge y\ge z$ with $(x+y)z>xy$, put $p_i$ proportional to $xy,xz,yz$ at the three sites, ordered so that $p_1p_2:p_1p_3:p_2p_3=x:y:z$. These masses are all less than $1/2$. Set
+\[
+           \rho_{ij}=\frac{1-2p_k}{4p_i p_j}
+                    \qquad(\{i,j,k\}=\{1,2,3\}).
+\]
+These are the sides of a Euclidean triangle since $\rho_{ij}+\rho_{ik}-\rho_{jk}=(1-2p_j)(1-2p_k)/(4p_i p_j p_k)$. Their three row means at $p$ equal $1/2$. The quadratic mass function is concave on the simplex, since every triangle metric is a sum of three cut metrics. Its maximum is therefore 1 in our normalization. Direct substitution gives score $U(x,y,z)$. When the correction vanishes, merge the blocks to obtain a cut. This also proves $L_3\le A_\infty$ directly.
+
+The same construction gives $L_3\le\mathrm{SDP}$, with the latter defined in Theorem~\ref{thm:remainder}. Indeed each triangle metric is a tree metric and is of negative type, meaning $z^\top\rho z\le0$ when $\sum_i z_i=0$. Since $\rho p=\one/2$, the matrix $\one\one^\top-2\rho$ is positive semidefinite. To see this, evaluate its form at $z$ by first subtracting $(\sum_i z_i)p$. Its diagonal is one, so it gives a Gram matrix of unit vectors. Cuts use just two opposite vectors.
+
+\para{Sharpness on four vertices.}
+Fix $0\le H\le b$, $0<g\le b$ and $M\ge2b+2g$. Take an edge $AB$
+of weight $X=M-b-g\ge b+g$ and two further vertices $C,D$.
+The pairs of weights to $(A,B)$ are $(H,H)$ from $C$ and
+$(b-H+g,b-H)$ from $D$. There is no edge $CD$.
+With $A,B$ opposite, $C$ is free and $D$ must join $B$.
+Reversing $D$ loses $g$. Keeping $A,B$ together loses at least
+$X-b\ge g$. Thus the maximum cut is $X+b+g=M$, the deficit is
+$b$, the gap is exactly $g$ and the free half-degree is $H$.
+
+The free-set partition $\{A\},\{B,D\},\{C\}$ gives $(M-H,H,H)$.
+Putting $C,D$ together in the third block gives $(X,b+g,b)$.
+Together they attain the upper bound in \eqref{eq:envelope3}.
+Since there are only four labels, the triangle realization and
+\cite[Corollary 6(i)]{Wang} give
+\[
+            A_4=A_\infty=B_4=B_\infty=L_3 .
+\]
+For $H>0$ the partitions tie at $W=W_*$ whenever $b(b-H)\ge g^2$,
+precisely the condition that the boundary triple be sorted.
+At a tie, $D$ shares a site with $B$ in the first placement and
+occupies a third distinct site in the second. For $b(b-H)>g^2$,
+decreasing $X$ slightly preserves $b,H,g$ and makes $H_c>H$, so the
+asymmetric partition wins strictly.
+
+In Figure~\ref{fig:book} we take $X=9$, $H=5$, $b=6$ and $g=2$.
+Then $W=W_*=23<4b$. Both $(12,5,5)$ and $(9,8,6)$ give $841/48$.
+At $X=8$ the second score becomes $50/3>16+25/44$.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,
+  edge/.style={line width=.75pt,slate},spine/.style={line width=1.25pt,ink},
+  wt/.style={text=ink,inner sep=1.5pt}]
+\path[use as bounding box] (0,-5) rectangle (444,102);
+\draw[edge] (20,47)--node[wt,above left] {$5$} (68,85)
+ --node[wt,above right] {$5$} (116,47);
+\draw[edge] (20,47)--node[wt,below left] {$3$} (68,9)
+ --node[wt,below right] {$1$} (116,47);
+\draw[spine] (20,47)--node[wt,above=2pt] {$9$} (116,47);
+\foreach \x/\y/\v/\pos in {20/47/A/left,116/47/B/right,68/85/C/above,68/9/D/below}{
+ \fill (\x,\y) circle (2.65pt) node[\pos=2pt] {$\v$};}
+\foreach \x/\l/\r/\b in {220/5/5/12,375/8/6/9}{
+ \draw[edge] (\x-48,24)--node[wt,above left] {$\l$} (\x,79)
+      --node[wt,above right] {$\r$} (\x+48,24);
+ \draw[spine] (\x-48,24)--node[wt,below=3pt] {$\b$} (\x+48,24);
+ \fill (\x-48,24) circle (2.65pt) node[below left=2pt] {$A$};
+ \fill (\x+48,24) circle (2.65pt);
+ \draw[sea,fill=white,line width=1.1pt] (\x,79) circle (3pt);}
+\node[above=3pt] at (220,79) {$C$};
+\node[below right=2pt] at (268,24) {$B,D$};
+\node[above=3pt] at (375,79) {$C,D$};
+\node[below right=2pt] at (423,24) {$B$};
+\end{tikzpicture}
+\caption{A tie at $W=23$. The graph (left) admits a free-set partition (middle)
+and an asymmetric partition (right). Open circles mark the third block.
+The numbers are edge weights.}\label{fig:book}
+\end{figure}
+
+\subsection{An exact formula for heavy edges}
+
+Fix a graph of residual weights of total $W_0$. Add weights $q_e\ge c>W_0$ on a nonempty bipartite set of edges $E_0$, with sum $Q$. Let $M_0$ be the largest residual cut weight among cuts crossing every edge of $E_0$. Let $H_0$ be the statistic \eqref{eq:H} for those optimal cuts, with every endpoint of $E_0$ fixed. Compute all degrees in $H_0$ with residual weights.
+
+\begin{cor}\label{cor:dominant}
+For all sufficiently large $Q$, uniformly over allocations with $q_e\ge c$,
+\begin{equation}\label{eq:heavy}
+ A_4=Q+M_0+\frac{H_0^2}{4(Q+M_0-H_0)}.
+\end{equation}
+The same holds for $L_3$ and, under \eqref{eq:inputs}, for $\Gamma_K$. Every maximizing $A_4$ table on nonisolated labels has the form of Theorem~\ref{thm:main} when $W_0>M_0$.
+\end{cor}
+\begin{proof}
+Failing to cross any added edge loses at least $c-W_0$. Thus $M=Q+M_0$, $b=W_0-M_0$ and $H=H_0$. A vertex incident to an added edge cannot flip freely. If $b=0$ the value is immediate. Otherwise take $g$ to be the minimum of $b$, $c-W_0$ and the least positive gap among the constrained residual cuts, omitting the last quantity if all are optimal. This $g$ is uniform in the added weights. Now apply Theorem~\ref{thm:main} when $Q+W_0\ge b^2/g+2^{13}b$.
+\end{proof}
+
+The limiting coefficient $H_0^2/4$ and the eventual exact three-block value on the right of \eqref{eq:heavy} were already obtained in \cite[Theorem 34 and Corollary 35]{Wang}. Here the rational expression gives $A_4$ exactly, and hence also $\Gamma_K$ under \eqref{eq:inputs}, even when $H_0>0$.
+
+\subsection{An unbounded number of odd cycles}
+
+Take a complete bipartite graph on two shores of $n$ vertices each. Add $a$ vertex-disjoint edges inside the first shore and $c$ new vertices, each joined to one original vertex on each shore. All edges have unit weight. Suppose $a+c<n$. A cut different from the given cut on the original vertices loses at least $n$ original edges. It can recover at most $a+c$ elsewhere. Thus the two original shores are fixed up to reversal, and the new vertices are free, giving
+\[
+            W=n^2+a+2c,\qquad M=n^2+c,\qquad b=a+c,\qquad H=c .
+\]
+Whenever $a+c\le(1-\eps)n$ with fixed $\eps>0$, for all sufficiently large $n$ the exact value is
+\[
+                            n^2+c+\frac{c^2}{4n^2}.
+\]
+When $a+c>0$ we may take $g=1$. Both $a$ and $c$ can grow linearly with $n$. Thus the scope includes graphs with no dominant edge and arbitrarily many edges required to recover bipartiteness. With $a=c=1$, the gain for this family is $1/(4n^2)$, whereas \cite[Theorem 26, p.~27]{Wang} gives the general deficit-two upper bound $1/(W-4)$.
+
+\subsection{Why the leading coefficient cannot decrease}
+
+The rectangular formula already locates an obstruction. On a triangle with weights $(q,n+1,n)$, $q>n+1$, the maximum cut is $q+n+1$, its free mass is zero and its gap is one. Formula \eqref{eq:U} exceeds that cut exactly for $q<n(n+1)$. We realize the same obstruction with a simple connected graph, and with positive free mass as well.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small]
+\path[use as bounding box] (-17,-37) rectangle (407,112);
+\foreach \i in {0,...,6}{
+ \draw[slate!72] (138,85)--({46*\i},0);}
+\node[below=4pt] at (0,0) {$v_0$};
+\foreach \i in {1,3,5}{\node[below=4pt] at ({46*\i-6},0) {$v_{\i}$};}
+\foreach \i in {2,4,6}{\node[below=4pt] at ({46*\i+6},0) {$v_{\i}$};}
+\draw[ink,line width=.85pt] (0,0)--(276,0);
+\foreach \i in {1,3,5}{
+ \draw[sea,line width=1.05pt] ({46*\i},0)--({46*\i+8},-25)--({46*\i+38},-25)--({46*\i+46},0);
+ \fill[sea] ({46*\i+8},-25) circle (2.4pt) ({46*\i+38},-25) circle (2.4pt);}
+\draw[slate] (276,0)--(301,0);
+\draw[slate,dashed] (301,0)--(341,0);
+\draw[slate] (341,0)--(363,0);
+\node[slate,below=5pt] at (320,0) {path};
+\fill[ink] (301,0) circle (2pt) (341,0) circle (2pt);
+\draw[clay,line width=1.1pt] (363,0)--(391,30)--(352,40)--cycle;
+\fill[clay] (391,30) circle (3pt) (352,40) circle (3pt);
+\fill[ink] (363,0) circle (3pt);
+\foreach \i in {0,...,6}{\fill[ink] ({46*\i},0) circle (3pt);}
+\fill[ink] (138,85) circle (3.3pt);
+\node[above=3pt] at (138,85) {$x$};
+\node[clay,above,align=center] at (372,47) {optional\\triangle};
+\end{tikzpicture}
+\caption{The construction for $n=3$ before choosing the path length. The paths below the baseline force the alternating colors of their endpoints in a maximum cut. Adding the last triangle makes $H=1$.}\label{fig:limit}
+\end{figure}
+
+Start from a path $v_0,\ldots,v_{2n}$ and a new vertex $x$ adjacent to every $v_i$. For each $j=1,\ldots,n$ add a path of length three with fresh internal vertices joining $v_{2j-1}$ to $v_{2j}$. Keep the original edge. Extend the path beyond $v_{2n}$ so that exactly $q\ge5n$ edges are not incident to $x$. All edges have unit weight.
+
+The $n$ triangles $xv_{2j-1}v_{2j}$ are edge-disjoint, so $b\ge n$. Alternating the path colors and cutting the spoke to $v_0$ attains $b=n$. At equality every edge outside these triangles is cut. In particular all the added length-three paths are fully cut, forcing their endpoints to be opposite. Thus the colors of the original path and $x$ are fixed up to simultaneous reversal. All remaining vertices are also forced. This proves $H=0$. Flipping $x$ loses one, so $g=1$. Taking the two shores of the graph without $x$ and making $x$ the third block gives crossing weights $(q,n+1,n)$.
+
+To prescribe the proportion of free degree, attach $k\ge0$ unit triangles, each meeting the old graph only at the terminal vertex of the extended path and otherwise disjoint. Every new triangle contributes two to a maximum cut. With the terminal vertex fixed, either of its two fresh vertices can be free but not both. The original vertices are forced up to reversal, and flipping $x$ still loses one. Thus
+\[
+           W=q+2n+1+3k,\quad M=q+n+1+2k,\quad
+           b=n+k,\quad H=k,\quad g=1 .
+\]
+Put the two new vertices of each triangle in the two blocks not containing its terminal. The crossing weights are now $q+k,b+1,b$.
+
+In fact these examples force a linear remainder even with all mass tests. Put $X=q+k$ and $X_0=b(b+1-k)$. If $X<X_0$ and $X\ge b+1$, then
+\begin{equation}\label{eq:three-obstruction}
+ U(X,b+1,b)-M=\frac{[b(b+1)-X]^2}{4Xb(b+1)}
+                   >\frac{k^2}{4(X+b+1-k)}=\frac{H^2}{4(M-H)} .
+\end{equation}
+Indeed equality holds at $X=X_0$, and the left fraction times $X+b+1-k$ strictly increases as $X$ decreases below $X_0$.
+
+Fix $0\le h<1$. Choose integers $k$ with $k/(n+k)\to h$ as $n\to\infty$, taking $k=1$ if $h=0$ and positive free degree is desired. Put $q=(b+1)n-1$, which eventually exceeds $5n$. Then $X=X_0-1$ and
+\[
+                     W=b(b-H)+3b,\qquad Wg/b^2\longrightarrow1-h.
+\]
+This proves sharpness for each $h<1$, already for $L_3$ and hence
+for the tensor exponent under \eqref{eq:inputs}. Taking $k=n^2$ gives
+$H/b\to1$ with $H<b$ and $W/b=n+3\to\infty$. Thus even in this
+limit the linear remainder in Theorem~\ref{thm:fifth} cannot be
+replaced by $o(b)$. Increasing $q$ by one gives $W=W_*$ and, for
+$k>0$, a tie between the partitions of Theorem~\ref{thm:threeboundary}.
+
+\subsection{A five-vertex obstruction at the next order}\label{sec:five}
+
+For four-label tests the order of the remainder in \eqref{eq:mass-threshold}
+is necessary.
+
+\begin{prp}\label{prp:next}
+There are five-vertex weighted graphs with $b\to\infty$, $H=2b/3$,
+$g=1$ and $W=b(b-H)+b^{3/2}/250+O(b)$ for which
+\[
+         A_4>A_\infty=B_\infty=L_3=M+\frac{H^2}{4(M-H)}.
+\]
+The witness for $A_4$ lies in Euclidean three-space.
+\end{prp}
+\begin{proof}
+Let $n$ tend to infinity, put $\epsilon=1/250$ and take an edge $AB$ of weight $Q=n^2/3+\epsilon n^{3/2}$. Join $i,j$ to $A$ with weight $n/3$ each, to $B$ with weight $n/3+1/2$ each, and to each other with weight $1/2$. Join $k$ to both anchors with weight $n/3-1/2$ each.
+
+With the anchors opposite, every cut has weight $M=Q+n+1/2$ except when both $i,j$ join $B$, which loses one. Cuts keeping the anchors together have weight $O(n)$. Thus $W=Q+2n+1/2$, $b=n$, $g=1$. We may free $k$ and either of $i,j$ by fixing the other at $A$, giving half-degree $2n/3$.
+
+\para{The full value.}
+The only middle edge is $ij$, so a free set cannot contain both ends.
+Neither anchor can flip freely. Thus $H=2n/3$. Now $W-W_*=\epsilon n^{3/2}-n-1/2>0$ eventually. Theorem~\ref{thm:threeboundary}
+gives $L_3=M+H^2/[4(M-H)]$, and the five-vertex metric theorem
+\cite[Theorem 8, p.~12]{Wang} gives $B_\infty=L_3$. Thus $A_\infty$
+has the same value. For the strict comparison below, put $\delta=n^{-1/2}$.
+Then $H^2/[4(M-H)]=1/3-\epsilon\delta+O(\delta^2)$.
+
+\para{The four-label placement.}
+Use $d$ for the unscaled distances and $\rho=(1-t^2)d$, with $t=\sqrt2/n$. In the coordinates of \eqref{eq:coord} put
+\[
+ d_0=1/4,\quad \eta=3d_0/8,\qquad
+ x_i=x_j=1/3,\quad x_k=1/3+\eta\delta,\qquad
+ s_l=t\sqrt{x_l(1-x_l)-L_l\delta},
+\]
+where $L_i=L_j=0.251d_0$ and $L_k=0.1d_0$. Place the anchors one unit apart on the first axis. As in the comparison triangles of Section~\ref{sec:diameter}, use first coordinate $x_l+(2x_l-1)s_l$ and transverse radius
+\[
+            2\sqrt{x_l(1-x_l)s_l(1+s_l)}
+               = R\delta+O(\delta^2),\qquad R=4/(3\sqrt3).
+\]
+In the transverse plane choose angles $\varphi,-\varphi,0$ for $i,j,k$, with $0<\varphi<\pi/2$ and $2R\sin\varphi=d_0$. Thus
+\[
+   d_{ij}=d_0\delta+O(\delta^2),\qquad
+   \lim\frac{d_{ik}}{d_0\delta}=\lim\frac{d_{jk}}{d_0\delta}
+       =\sqrt{9/64+1/[2(1+\cos\varphi)]}<0.64 .
+\]
+For each distinct middle pair $l,m$ we therefore have
+$d_{lm}<\delta(\sqrt{L_l}+\sqrt{L_m})^2$ for large $n$.
+
+A test missing an anchor has limiting value at most $2/3$, uniformly, since all middle labels coalesce. With both anchors present at most two middle labels can occur. For their conditional probability vector $\nu$ the pair inequalities give
+\[
+ \tfrac12\nu^\top d\nu\le \delta\sum_l\nu_lL_l,\qquad
+       \bar s^2\le t^2\left(\bar x(1-\bar x)-\tfrac12\nu^\top d\nu\right).
+\]
+For the first inequality use $uv(\sqrt{L_l}+\sqrt{L_m})^2\le uL_l+vL_m$ when $u+v=1$. The second follows by Jensen. With total middle mass $z$, completing the square in the anchor split as in \eqref{eq:joint} gives
+\[
+  2\mu^\top d\mu\le1+4z\bar s-4z^2\left(\bar s+\bar x(1-\bar x)-\tfrac12\nu^\top d\nu\right)
+                      \le 1+t^2 .
+\]
+This upper bound permits even an unconstrained split of the anchor masses. Thus $C_4(\rho)\le1$.
+
+Finally the score satisfies
+\begin{align*}
+ P-M&=-t^2 M+(1-t^2)\left[-\tfrac13+\tfrac{2n}3(s_i+s_j+s_k)
+                       +\tfrac12 d_{ij}+O(n^{-1})\right]\\
+ &=\tfrac13+\left[-2\epsilon+\eta/3-2L_i-L_k+d_0/2\right]\delta+O(\delta^2).
+\end{align*}
+Here the first-order change in $x_k(1-x_k)$ is $\eta\delta/3$. The gain over the full optimum is $(0.023d_0-\epsilon)\delta+O(\delta^2)$, positive since $0.023d_0-\epsilon=7/4000$.
+\end{proof}

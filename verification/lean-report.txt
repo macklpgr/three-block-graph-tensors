@@ -1,0 +1,122 @@
+Lean 4.24.0 797c613eb9b6d4ec95db23e3e00af9ac6657f24b
+dependency mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+lake-manifest.json d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8
+dependency plausible dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805
+dependency LeanSearchClient 99657ad92e23804e279f77ea6dbdeebaa1317b98
+dependency importGraph d768126816be17600904726ca7976b185786e6b9
+dependency proofwidgets 556caed0eadb7901e068131d1be208dd907d07a2
+dependency aesop 725ac8cd67acd70a7beaf47c3725e23484c1ef50
+dependency Qq dea6a3361fa36d5a13f87333dc506ada582e025c
+dependency batteries 8da40b72fece29b7d3fe3d768bac4c8910ce9bee
+dependency Cli 91c18fa62838ad0ab7384c03c9684d99d306e1da
+0de9625e275e724be6d9a7a64e8aaf94eb33ffae1298cb66a9b9e3ce07d29fa0 DomQuad.lean
+6c5974a549658ac286ae27844e3615debc50679c420ba588b52d80e8c59e76e5 DomRound.lean
+'Dominant.Quad.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Quad.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Quad.Gap.modal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Quad.Gap.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+749ba70241a5547cc04380de2a93c0fc748913791b7bc28198736c749c864b8e DomGraph.lean
+'Dominant.Graph.uncut_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Graph.loss_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Graph.CutGap.modal' depends on axioms: [propext, Classical.choice, Quot.sound]
+427428da97a407644469c8268589af7048460c59e8bc170f9f7a894dadddb132 DomMetric.lean
+'Dominant.Frame.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Frame.pto_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+eea20a7eb52e79d5e64c82a6966fe32330db1962c9ef7a013813fa1e52b16a23 DomTransfer.lean
+'Dominant.Frame.Slack.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Frame.Slack.nontied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Frame.Slack.optimized' depends on axioms: [propext, Classical.choice, Quot.sound]
+e1ecedd1102b85fb06b5a6481e6e4e432e038b9c27dc28b8b2cd628bd4f9f4af DomAbsorb.lean
+'Dominant.Frame.Slack.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+8aa557cd40a98764bd17517dc3bcfd9a3f7827701f5d90806387db7b9abdcf14 DomClip.lean
+'Dominant.Frame.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Frame.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+dadcbbb6a3e7c1f2e3e0486660d068b70b9a882d0251c80f2c31049642ba61df DomTie.lean
+'Dominant.Graph.tied_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Graph.Opt.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Graph.Opt.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Graph.Free.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+aabb6904a221e60adca12308797608936b6fe6bb7e518713eb59d5a729e981a6 DomLoss.lean
+'Dominant.Graph.Budget.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Graph.Budget.conflicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+eaebfe7fe744f718e380d6921b34bf7d47e818f9acad0abd583c8ea5cbba7ed5 DomRegime.lean
+'Dominant.Graph.Regime.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Graph.Near.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+a087277f1968e74e0e40f0155b15dc0daa80eabeaa6cfb7d3db06091ff7d0210 DomMixed.lean
+'Dominant.Frame.mixed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+4c52af9fc6aabbfac46589d77134f907f7183522737fbc86e6ddda9f0f4a5929 DomOff.lean
+'Dominant.Graph.Near.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+21bd93e94d6711c04cf2d4e3396271996073d7832e7c5e66facef5c8086feca3 DomIndep.lean
+'Dominant.Graph.penalty_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Graph.Opt.independent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+18f281b021c74ee03fb2e06018e8e0fc1ef3b70cdf72a8857a77514936eb2075 DomOn.lean
+'Dominant.Graph.Near.pay_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Graph.Near.on_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+3d33d671fe93ac601b83282b2140d8ead524554a5e3e365e471e5c0faeb7d3fc DomUpper.lean
+'Dominant.Graph.Near.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Graph.Near.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Graph.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+7e08aef4a0a0229f834c79253c0f4cf51bb3b1ef404973cdc91358d2e2a0eb76 DomTriangle.lean
+'Dominant.Site.mass_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Site.four_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+ae0adfe4bde3c32ba4de60d7297f72051ef8f88690fc397e52cb4e69419afd4e DomAchieve.lean
+'Dominant.Site.all_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Graph.Free.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Graph.Regime.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+f89c0412513a6c9cc04abbd31b7df7e2bb45d8127242966579bba463bde45133 DomSupport.lean
+'Dominant.Graph.Rigid.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Graph.Rigid.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Graph.Rigid.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+7d095e9fb0139f86cd178c8ecfb18adc77147703215b225cae1276370375eff9 DomSites.lean
+'Dominant.Frame.balanced_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Frame.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Frame.Models.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+66254b8d7d56cd0af7ee5aa34ede870f6aedefa2341bd354df744edd37a8f8b0 DomExact.lean
+'Dominant.Graph.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Graph.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+bfa02e60c7bb326c943d37a8cc528e1e27f133688dc47b91cbb96c713ae3a62b DomParameters.lean
+'Dominant.Graph.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Graph.Free.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Graph.bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+7525028f27d98d50155837d509ace6e3cd4702a4f69e40f644ffd8e239aa0585 DomExample.lean
+'Dominant.Example.light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Example.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dominant.Example.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ba8ddeca9ab31645ddb8c13d0453d31d0641360529b3ad8493eeeaa4c2baa8b9 FiveMatch.lean
+'MassComparison.two_site_precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassComparison.two_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassComparison.pair_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassComparison.pair_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassComparison.pair_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MassComparison.pair_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+9194ff8cb7355fbdf1f4b868dac95e22294f22e58b388b678f9cdaa2cd92697b ParScalar.lean
+'SignedEnergy.B_sq_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedEnergy.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+98db84ae9c32b2d30dcfc2ba9ea9be45d8a3aead7f671bcf5ace1e6793a04e4f ParQuad.lean
+'SignedEnergy.Q.insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedEnergy.cluster_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedEnergy.psd_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+cda8ce0c73f100df4875e855db115f7500ddc082c25cc95bb2fcebcc8a27d00a ParSigned.lean
+'SignedEnergy.Pattern.G_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedEnergy.Pattern.phi_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+b86bfb80e1efd2cb2657fb94f00ab6cd4c7afed6fba71f48540c9435a8415adc ParMajor.lean
+'SignedEnergy.Pattern.major' depends on axioms: [propext, Classical.choice, Quot.sound]
+23ea3b3843936f4fee374b616f11d690272d06406dc5ce706225302279bc6bdf ParColumn.lean
+'SignedEnergy.Pattern.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+3f22bc8a85f230df438f4bedd841816feab69378598cd2f3c3c9b2e2190f4467 ParSquares.lean
+'SignedEnergy.symmetric_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedEnergy.Column.lower_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedEnergy.Column.lower_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+aa7a54695eee4aa302c1ee635cc731c819e697723b648f548daaef50889ac42a ParError.lean
+'SignedEnergy.Pattern.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedEnergy.Pattern.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+94db44fc3f10fba721d91be8f37125ccd3a31b1f8e05ffb99fd049e4fb0bf5d8 ParOdd.lean
+'SignedEnergy.Pattern.odd_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedEnergy.Pattern.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+c9d0765f7510d33679c965aefc989f594116a5a236af97a50b3c99d64f8d8450 ParEnergy.lean
+'SignedEnergy.Pattern.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedEnergy.energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+595887283150df73a8cadb2f5543925f71d5a22103014d9106eec040f1cebb2e ParKernel.lean
+'SignedEnergy.Pattern.Null.full_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedEnergy.Pattern.Null.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 33 modules, 77 dependency reports, no warnings.

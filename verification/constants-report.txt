@@ -1,0 +1,13 @@
+Diameter 5 checks
+Comparison 4 checks
+Transfer 6 checks
+Bootstrap 7 checks
+Two levels 17 checks
+Final comparison 6 checks
+Uniform height error 14 checks
+Fifth label 10 checks
+Isolated scaling 5 checks
+Exceptional pair 6 checks
+Finite comparison 5 checks
+Tree estimates 11 checks
+PASS

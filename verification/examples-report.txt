@@ -1,0 +1,9 @@
+Middle graph: 27 vertices, 216 edges, degree 16, clique number 6.
+Verified B^2 = 8 I + 2 B + 8 J, crossings (54,54,54) and the SDP separation.
+Weighted graph: W=9505/144, L3=SDP=16641/256, placement gain=19/4070400.
+Lift: all 351 pairs of distinct forms are jointly uniform.
+Unit example: n=2, terminal triangles=0, M=13, b=2, g=1, H=0.
+Unit example: n=2, terminal triangles=1, M=15, b=3, g=1, H=1.
+Unit example: n=2, terminal triangles=2, M=17, b=4, g=1, H=2.
+Threshold: exact three-block comparison at and below the obstruction boundary for 28 unit examples.
+PASS

@@ -1,0 +1,401 @@
+\section{The sharp leading threshold}\label{sec:threshold}
+
+Until Section~\ref{sec:fifth}, assume \eqref{eq:threshold} or \eqref{eq:mass-threshold} and take a CAT$(0)$ table with $C_4(\rho)\le1$, $t>0$ and $P$ at least the value \eqref{eq:value}. Use the notation of Section~\ref{sec:diameter}. The two parameters measuring the freedom in the graph and the loss in our rounding are
+\[
+                       h=H/b,\qquad q=\Phi/g .
+\]
+In particular $0\le h\le1$ and $\lambda\le2^{-13}$. Write $s=b/g\ge1$. Lemma~\ref{lem:rough} gives $0\le q\le3ts$, since $G_{ij}\le E_{ij}$ by \eqref{eq:basicround}.
+
+The proof has two steps. First we bound heights near the anchors in
+terms of the loss $\Phi$, allowing that loss to be arbitrarily small.
+Then we control $Y$, the weighted sum of the larger heights on uncut
+edges. Its leading contribution comes from a free set. The joint mass
+test bounds the rest in terms of $\Phi/g$. Only in the final comparison
+do we need the precise lower bound on $W$.
+
+\subsection{Which vertices can be free?}
+
+\begin{lem}\label{lem:free}
+Any independent subset $I$ of $\{i:r'_i>q\}$ is free for some fixing of the complementary bits. Moreover
+\begin{equation}\label{eq:load}
+             \sum_{ij:\,\{i,j\}\cap I\ne\varnothing} w_{ij}U_{ij}\le H+f .
+\end{equation}
+For an edge $ij$ with $r'_i,r'_j>q$, one has $w_{ij}\ge g/2$ and
+\begin{equation}\label{eq:corners}
+    q\ge\min\{v_i v_j,(1-v_i)(1-v_j)\}+\tfrac12 G_{ij}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Condition on all bits outside $I$. The cut value separates into a sum of one-variable terms. If $I$ is not free, then for each fixing either no completion is optimal or some bit takes the same value in all optimal completions. For nonempty $I$ the conditional loss is then at least $g\min_{i\in I}r'_i>f$, an impossibility. The empty case is immediate. For any cut we may optimize the bits of $I$ independently to leave at most half their incident weight uncut. This improvement costs at most the loss of the original cut. Taking expectations and using $\sum_{i\in I}d_i\le2H$ gives \eqref{eq:load}.
+
+For the edge, condition on every bit except $i,j$. With at most two optimal corners of this square, the probability of a loss is at least $\min(r'_i,r'_j)$. An adjacent pair fixes a bit. For a diagonal, condition on the first bit and observe that at most one value of the second works. Thus some fixing has three optimal corners. Four are impossible since the mixed difference is $-2w_{ij}$. The missing corner has equal bits and loses $2w_{ij}\ge g$. Under every fixing the probability of a loss is at least the smaller probability of the two equal-bit corners. In particular
+\[
+      f/g\ge \min\{v_i v_j,(1-v_i)(1-v_j)\}.
+\]
+Adding just this edge's contribution $w_{ij}G_{ij}/g$ proves \eqref{eq:corners}.
+\end{proof}
+
+Suppose $s_i\le\eta r_i$ and $s_j\le\eta r_j$ with $\eta\le1/100$, and both $r'$ exceed $q$. Then \eqref{eq:corners} on a positive edge implies
+\begin{equation}\label{eq:conflict}
+                q\ge (1-4\sqrt\eta)\min(r_i,r_j).
+\end{equation}
+Indeed $(1-\eta)r_i\le r'_i\le r_i$. For the same nearer shore, the minimum in \eqref{eq:corners} is $r'_i r'_j$ and $G_{ij}/2$ is at least $(1-4\sqrt\eta)\min(r_i,r_j)(1-\max(r_i,r_j))$. For different shores the minimum is $\min(r'_i,r'_j)(1-\max(r'_i,r'_j))$ and $G_{ij}/2$ is at least $(1-4\sqrt\eta)r_i r_j$. Both conclusions follow from Lemma~\ref{lem:compare}.
+
+\subsection{Uniform bounds for the anchor errors}
+
+In particular the regular sites with $r_i>2q$ form an independent set, to which \eqref{eq:load} applies. On all remaining sites let $s_0$ denote the maximum of $s_i$ and put $u=s_0/m$. By \eqref{eq:basic} and Lemma~\ref{lem:transfer},
+\begin{equation}\label{eq:u}
+  u\le3\sqrt q+450ta,\qquad
+  u\le 8.1q+4.1\sqrt{a q}+450ta.
+\end{equation}
+On the remaining regular sites we have $R_i=s_i+r_i\le1.01r_i\le2.02q$. For the first bound use $s_i^2\le\theta R_i$ and $\sqrt\theta/m\le2$. For the second use the estimate $s_i\le 2zR_i+\sqrt{\theta(1-p^2)R_i}+2\theta(1-p^2)$ in the proof of Lemma~\ref{lem:transfer}, with $z\le t$. Here $2\theta(1-p^2)/m\le16ma\le 9ta$. On every nonregular site use $s_i\le450te$.
+
+By \eqref{eq:load} and $u\le p$,
+\[
+ Y\le(b+f)s_0+(H+f)(s_*-s_0)\le bm(hp+u)+mf .
+\]
+In \eqref{eq:score}, the $2mf$ is absorbed by $\Phi\ge f$ since $2m<1$. Using \eqref{eq:neg} and $2Dm=t(1+t)$ yields
+\begin{equation}\label{eq:coarse}
+ P\le M-Mt^2+bt(1+t)\bigl(hp+u+70ta\bigr).
+\end{equation}
+Since $P\ge M$, the first bound of \eqref{eq:u} gives
+\begin{equation}\label{eq:boot}
+      t\le1.08\lambda(hp+3\sqrt q).
+\end{equation}
+For $a\le1$ the coefficient of $t$ brought to the left is at least $1-\lambda-520\lambda(1+t)$, using $t\le3\lambda$. For the second bound compare \eqref{eq:coarse} to the value $M-Mt^2+Ht(1+t)$ of \eqref{eq:profile} at this same $t$. We assumed $P$ at least the maximum of that profile. Hence
+\[
+              ha\le8.1q+4.1\sqrt{a q}+520ta.
+\]
+It follows that $h\sqrt a\le6.5\sqrt q$. This is clear when $q\ge h^2/16$. Otherwise \eqref{eq:boot} gives $520t\le0.13h$, so after multiplication by $h$ we have $0.87(h\sqrt a)^2\le8.1q+4.1(h\sqrt a)\sqrt q$. Returning to \eqref{eq:boot} and using $1.08[6.5(1-a)+3\sqrt a]\le7.5$ proves
+\begin{equation}\label{eq:troot}
+                      t\sqrt a\le7.5\lambda\sqrt q .
+\end{equation}
+The bound vanishes at zero loss uniformly in $H/b$. This permits a linear remainder in \eqref{eq:threshold}.
+
+Combining \eqref{eq:si} with \eqref{eq:troot} gives
+\begin{align}
+ s_i&\le12\lambda r_i+15.8\lambda\sqrt{q r_i}+231\lambda^2q
+                         \le28\lambda\max(r_i,q),                         \label{eq:sitefine}\\
+ \sum w_{ij}N_{ij}&\le 140 b t m a\le 4100s\lambda^2\Phi.                 \label{eq:negfine}
+\end{align}
+For the last step use $m\le0.51t$ and $bq=s\Phi$.
+
+\subsection{Two levels of the free-set argument}\label{sec:levels}
+
+Set
+\[
+  q_0=(1+29\lambda)q,\quad q_1=(1+28\sqrt\lambda)q,\qquad
+  I_j=\{i:r_i>q_j\}\quad (j=0,1).
+\]
+In $I_0$ all labels satisfy $s_i\le28\lambda r_i$ and $r'_i>q$. Equation \eqref{eq:conflict} with $\eta=28\lambda$ shows that $I_1$ is independent, since
+$(1-4\sqrt{28\lambda})(1+28\sqrt\lambda)>1$. For this strict inequality use $4\sqrt{28}(1+28/90)<28$ and $\sqrt\lambda<1/90$.
+
+The larger set $I_0$ can be covered by at most four independent sets. For $q=0$ it equals $I_1$. Otherwise split it by nearer shore. Within a shore, each positive edge has $w_{ij}\ge g/2$ and
+\[
+ G_{ij}\ge(1-4\sqrt{28\lambda})\min(r_i,r_j)>0.75q .
+\]
+Three such edges would cost more than $\Phi=gq$. Each shore therefore has at most two edges and is bipartite. This proves the assertion. By Lemma~\ref{lem:free} the $wU$-weights incident to $I_1,I_0$ are bounded respectively by $H+f$ and $4(H+f)$.
+
+Let $u_j=\max_{i\notin I_j}s_i/m$. The anchors are eligible and $u_0\le u_1\le p$. Define
+\[
+  l=\min(3h,1-h), \qquad Z=h p + l u_1+(1-h-l)u_0 .
+\]
+Since an edge incident to neither set has $L_{ij}\le m u_0$, the two bounds on incident weight give
+\begin{align}
+ Y/m&\le (b+f)u_0+\min\{b+f,4(H+f)\}(u_1-u_0)+(H+f)(p-u_1)\notag\\
+    &\le b Z+4 f .                                                        \label{eq:Y}
+\end{align}
+
+\begin{lem}\label{lem:Z}
+With the notation above,
+\begin{equation}\label{eq:refined}
+ Z^2\le h^2+4Cq,\qquad
+ C=\min\{1+86\lambda,\,(1-h)(1+29\sqrt\lambda)\}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Put $Z_j=hp+(1-h)u_j$. If $q\ge1/2$ or $h=1$, use $Z\le1$ and $C\ge1-h$. Otherwise take a label $k$ with $s_k=s_*$ and a label $i$ attaining $u_j$. Orient the diameter so that $x_i=r_i$. Use the law $\nu=h\delta_k+(1-h)\delta_i$ in \eqref{eq:joint}. The reverse triangle inequalities with both anchors give
+\[
+                  d_{ik}\ge |x_k-x_i|+|s_k-s_i|.
+\]
+Writing $\bar x=h x_k+(1-h)x_i$, we obtain
+\begin{align*}
+ \bar x(1-\bar x)-h(1-h)(x_k-x_i)
+       &= h^2/4+(1-h)x_i-(\bar x-h/2)^2,\\
+ \bar s-h(1-h)(s_k-s_i)&=h^2s_k+(1-h^2)s_i .
+\end{align*}
+The first square is the source of the factor $1-h$ in the threshold. Since $x_i\le q_j$ and $s_i\le28\lambda q_j$ by \eqref{eq:sitefine}, for $0\le z\le1/2$ the joint test implies
+\[
+ mZ_j z-A_j z^2\le\theta/4,\qquad
+ A_j=h^2(1/4+m)+(1-h)(1+56\lambda)q_j .
+\]
+Here $mZ_j\le A_j$. Indeed \eqref{eq:boot} gives $mh\le4\lambda(h^2+q)$, while $s_i\le37\lambda q$. For $q<1/2$ one has $A_j\ge(h^2+q)/12$ by splitting at $h=1/2$. For the bound on $mh$ use $m\le0.51t$ and $2h\sqrt q\le h^2+q$. This permits $z=mZ_j/(2A_j)$ if $A_j>0$, and the case $A_j=0$ is immediate. Using $m^2=\theta(1/4+m)$ gives
+\[
+                     Z_j^2\le h^2+4(1-h)(1+56\lambda)q_j .
+\]
+
+Take the convex combination of $Z_0,Z_1$ giving weight $l/(1-h)$ to $Z_1$. Its value is $Z$. By convexity of the square, the coefficient of $4q$ is bounded by
+\[
+ (1+56\lambda)\big[(1-h-l)(1+29\lambda)+l(1+28\sqrt\lambda)\big].
+\]
+Using just the larger level bounds this by $(1-h)(1+29\sqrt\lambda)$. Using $l\le3h$ and $84\sqrt\lambda<1$ instead gives the bound $(1+56\lambda)(1+29\lambda)\le1+86\lambda$.
+\end{proof}
+
+\subsection{Optimization and rigidity}
+
+Put $B=\min\{b,\sqrt{H^2+4Cb^2\Phi/g}\}$, so that $bZ\le B$. Applying \eqref{eq:negfine} and \eqref{eq:Y} in \eqref{eq:score} gives
+\begin{align}
+ P-M&\le-Mt^2+Bt(1+t)-(1-14\lambda-4100s\lambda^2)\Phi\notag\\
+ &\le\frac{B^2}{4(M-B)}-(1-14\lambda-4100s\lambda^2)\Phi .\label{eq:finish}
+\end{align}
+Here $s=b/g$, $f\le\Phi$, $8m\le13\lambda$ and $1-D\le9\lambda^2$. Factoring $B^2-H^2$ and using $M-B\ge W(1-2\lambda)$ gives
+\[
+ \frac{B^2}{4(M-B)}-\frac{H^2}{4(M-H)}
+ \le\frac{M(B^2-H^2)}{4(M-B)^2}
+ \le(1+5\lambda)Cs\lambda\,\Phi .
+\]
+For $\Phi>0$ the right side of \eqref{eq:finish} is therefore strictly
+below $H^2/[4(M-H)]$ provided that, with $w=1/\lambda$, we have
+\begin{equation}\label{eq:absorption}
+                    (1+5\lambda)Cs+14+4100s/w<w .
+\end{equation}
+Under \eqref{eq:threshold}, the left side is at most $s+92s/w+14+4100s/w\le s+4206$. Under \eqref{eq:mass-threshold}, use $(1+5\lambda)C\le(1-h)(1+30\sqrt\lambda)$ and $(1-h)s\le w$. The left side is at most
+\[
+       (1-h)s+30\sqrt{s}+14+(4100/96)\sqrt{s} < (1-h)s+96\sqrt{s} .
+\]
+Thus \eqref{eq:finish} proves the bound and forces $\Phi=0$ at equality. If $H=0$ this already contradicts $t>0$ by \eqref{eq:boot}. Suppose $H>0$.
+
+Then $a=0$ by \eqref{eq:troot}. By \eqref{eq:sitefine} every $r_i>0$ gives a fractional bit. All these labels form the free set $I_1$. Indeed $q=0$ gives $I_1=\{i:r_i>0\}$, and $s_i\le28\lambda r_i<r_i$ on this set. Every remaining label coincides with an anchor by \eqref{eq:coord}. Since $f=0$ and every fractional bit takes both values with positive probability, every assignment to $I_1$ with these fixed shores is optimal. In particular each of its labels sees equal weights to the anchors and
+\[
+                   P=DM+D\sum_{i\in I_1}d_i s_i\le DM+2DHm .
+\]
+Since isolated labels were removed, equality gives $\sum_{i\in I_1}d_i=2H$, $s_i=m$ there, and $t=H/[2(M-H)]$ by \eqref{eq:profile}. Equality in \eqref{eq:basic} forces $x_i=1/2$. The mass test \eqref{eq:three} is tight at $u=t/(1+t)>0$. Splitting this mass equally between any two fractional labels $i,j$ preserves the anchor contributions and adds $u^2\rho_{ij}$ to the test. Only four labels are used. They therefore coincide. This proves all of Theorem~\ref{thm:main} except the sharpness example.
+
+\subsection{Five labels and a uniform linear remainder}\label{sec:fifth}
+
+With a fifth label we can test two adjacent vertices together with a third
+vertex and the two anchors. We shall keep a factor $1-H/b$ in both
+error terms, so the estimate stays uniform as $H$ approaches $b$.
+
+\begin{thm}\label{thm:fifth}
+Suppose $b>0$ and
+\begin{equation}\label{eq:fifth}
+                    W\ge \frac{b(b-H)}{g}+8192b .
+\end{equation}
+Then the value and rigidity of Theorem~\ref{thm:main} hold for $A_5$
+and $A_\infty$, including when $H=b$. Under the inputs of
+Section~\ref{sec:tensor} the same formula gives $\Gamma_K$.
+\end{thm}
+\begin{proof}
+Take a CAT$(0)$ table with $C_5(\rho)\le1$ and $P$ at least
+\eqref{eq:value}. We may assume $t>0$. Put $\beta=1-h$.
+The estimates through \eqref{eq:negfine} and the independence of
+$I_1$ in Section~\ref{sec:levels} used only $\lambda\le2^{-13}$
+among the size hypotheses. All of them apply here.
+
+\para{Bounding the total error.}
+Using $Y\le(b+f)mp$ and $f\le\Phi$ in \eqref{eq:score} and
+applying \eqref{eq:neg} gives
+\[
+ P\le M-Mt^2+bt(1+t)(p+70ta)-D(1-2mp)\Phi .
+\]
+Since $t\le3\lambda$, we have $p+70ta=1-(1-70t)a\le1$.
+Thus $P\ge M$ gives $t\le\lambda/(1-2\lambda)\le1/8190$.
+For $\beta=0$ the first three terms are at most the profile
+\eqref{eq:profile} at $t$. Hence $\Phi=0$ and the equality argument
+following \eqref{eq:absorption} applies. Assume henceforth $\beta>0$.
+
+We claim that
+\begin{equation}\label{eq:smallerror}
+ t^2 a\le94\beta\lambda^2 q,\qquad
+ \sum w_{ij} N_{ij}\le6712\beta s\lambda^2\Phi .
+\end{equation}
+For $h\le2/5$ the first bound follows from \eqref{eq:troot} since
+$7.5^2<94\cdot 3/5$. Otherwise use the maximum $u_1$ outside $I_1$.
+By \eqref{eq:load},
+\[
+ Y\le (H+f)mp+(b-H)mu_1=bm(hp+\beta u_1)+fmp.
+\]
+Substitution in the score and comparison with \eqref{eq:profile} at
+the same $t$ give $ha\le\beta u_1+70ta$.
+
+For a regular label outside $I_1$,
+$R_i\le1.01(1+28\sqrt\lambda)q\le1.33q$.
+Repeat the transfer estimate for \eqref{eq:u} with $z=pt/(1+t)$.
+Since $2z/m\le4$, $\sqrt\theta/m\le2$ and
+$2\theta(1-p^2)/m\le8ta$, we obtain, including the nonregular labels,
+\[
+                 u_1\le5.4q+3.3\sqrt{aq}+450ta .
+\]
+Now $h-(70+450\beta)t>0.35$, so
+$0.35a\le5.4\beta q+3.3\beta\sqrt{aq}$. If $q=0$ then $a=0$.
+Otherwise $X=\sqrt{a/(\beta q)}$ satisfies
+$0.35X^2\le5.4+3.3\sqrt{0.6}\,X$, giving $X<9.5$.
+Since $t\le1.001\lambda$, this proves the first inequality
+in \eqref{eq:smallerror}. The second follows from \eqref{eq:neg},
+$m\le0.51t$ and $bq=s\Phi$.
+
+\para{Conflicting labels.}
+Put
+\[
+ q_*=(1+1024\lambda)q,\qquad I=\{i:r_i>q_*\}.
+\]
+We first show that the graph on $I$ is bipartite. Use $I_0=\{i:r_i>(1+29\lambda)q\}$ as before. Then $I\subseteq I_0$, and every edge there has
+\[
+ \min\{v_i v_j,(1-v_i)(1-v_j)\}+G_{ij}/2\ge0.75\min(r_i,r_j)
+\]
+by the proof of \eqref{eq:conflict}. If there is an edge between labels on the same nearer shore, its $G_{ij}/2$ alone exceeds $0.375q$ when $q>0$. For a distinct edge $kl$ the preceding bound uses $f/g$ only once. In detail, if $ij$ is the same-shore edge, then
+\[
+ q\ge \tfrac12G_{ij}+\bigl(f/g+\tfrac12G_{kl}\bigr)
+          > (0.375+0.75)q ,
+\]
+since both weights are at least $g/2$. Thus a same-shore edge must be the only edge. In that case put its ends in different parts and assign the remaining labels arbitrarily. Otherwise the nearer shores themselves give a bipartition. At $q=0$ there are no edges.
+
+On every edge within $I$ both $r$ values are at most $4q$. Otherwise the smaller is at most $q/0.75$ and the larger exceeds three times the smaller. Write these radii as $u<v$. On the same shore $Q_{ij}\le v+u<2(v-u)$. On opposite shores $|x_i-x_j|=1-v-u>1/3$ since $v\le1/2$ and $u<v/3$. Either way $Q_{ij}\le3|x_i-x_j|$. In the comparison proof take $\eta=28\lambda$. Writing $l_0=|x_i-x_j|$, we have $C-l_0\le9\eta Q_{ij}^2/(2l_0)\le13.5\eta Q_{ij}$ for the comparison length $C$. Thus that proof gives
+\[
+ E_{ij}\ge\frac{(1-2.1\eta)^2}{1+15.6\eta}(Q_{ij}-l_0),\qquad
+ G_{ij}\ge(1-23\eta)(Q_{ij}-l_0).
+\]
+Repeating \eqref{eq:conflict} gives $q\ge(1-644\lambda)\min(r_i,r_j)$, contrary to $(1-644\lambda)(1+1024\lambda)>1$.
+
+Consequently all labels outside $I$ and all endpoints of edges inside $I$ have $s_i\le L:=112\lambda q$ by \eqref{eq:sitefine}. For each such edge orient the diameter so $x_i+x_j\le1$. We have
+\begin{equation}\label{eq:conflictdist}
+                         d_{ij}\ge x_i+x_j-2q_* .
+\end{equation}
+Indeed $G_{ij}\ge V_{ij}-d_{ij}$ and $V_{ij}+2\min(v_i v_j,(1-v_i)(1-v_j))=\min(v_i+v_j,2-v_i-v_j)$. The function $y\mapsto\min(y,2-y)$ is $1$-Lipschitz. By \eqref{eq:corners} and $|v_i-x_i|\le s_i$, we get
+$d_{ij}\ge x_i+x_j-2L-2q$, which implies \eqref{eq:conflictdist}.
+
+\para{Fractional matching.}
+Distribute the probability weights $w_{ij}U_{ij}/(b+f)$ to the endpoint of each edge with larger $s_i$, breaking ties arbitrarily. Denote the resulting law by $\alpha$. It has mean height $Y/(b+f)$. By \eqref{eq:load} every independent set in $I$ has mass at most
+\[
+               h'=\frac{H+f}{b+f},\qquad \beta'=1-h' .
+\]
+Pair as much mass in $I$ as possible along its edges, using equal amounts at the two ends of each pair. The total paired amount counted once is at least $\alpha(I)-h'$. Indeed, in a bipartite graph with vertex capacities $\alpha_i$, max-flow min-cut gives this maximum as the least weight of a vertex cover. Use the two parts of the bipartition of $I$ as layers, with the vertex capacities on source and sink arcs. Direct each edge of $I$ from the first part to the second with capacity two. A minimum cut has capacity at most one, so it cuts no such edge. The complement in $I$ of a cover is independent.
+
+\para{Reduction to three labels.}
+Regard each flow of size $z$ on $ij$ as a component of weight
+$2z$ with law $(\delta_i+\delta_j)/2$. Make all remaining mass
+into singleton components. Assign a number $\sigma$ to each component
+according to the following table.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Component & $\sigma$ & Information used in the test\\
+\midrule
+Singleton outside $I$ & $1$ & $r_i\le q_*$ and $s_i\le L$\\
+Pair on an edge of $I$ & $1/2$ & \eqref{eq:conflictdist} and $s_i,s_j\le L$\\
+Unrestricted singleton & $0$ & $s_i\le m$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Initially the unrestricted singletons are the unmatched mass in $I$.
+For flow value $\zeta$ the weighted mean of $\sigma$ is
+$R=1-\alpha(I)+\zeta\ge\beta'>0$. Retain a fraction $\beta'/R$
+of each component with $\sigma>0$ and convert the rest to unrestricted
+singletons at its original labels. This preserves the law $\alpha$
+and gives mean exactly $\beta'$. Call the retained singletons of
+number one \emph{low}.
+
+Let $\pi_c$ be the law of component $c$. Its new weight vector belongs to
+\[
+ \left\{a\ge0:\ \sum_c a_c=1,\quad\sum_c a_c\sigma_c=\beta'\right\}.
+\]
+Write this vector as a convex combination of extreme points. On the
+support of each extreme point the columns $(1,\sigma_c)$ are linearly
+independent, since a dependence would permit small perturbations in
+both directions. Thus each point uses at most two components and,
+if two, their numbers differ. In particular it uses at most one pair.
+The associated laws $\nu=\sum_c a_c\pi_c$ each use at most three
+labels, and their convex combination is exactly $\alpha$. We keep
+the components separate in the algebra even when a label occurs twice.
+In the mass test repeated labels simply merge.
+
+\para{The joint test.}
+For any such law $\nu$, we claim
+\begin{equation}\label{eq:matched}
+ \bar s+\bar x(1-\bar x)-\tfrac12\nu^\top d\nu
+     \le A:=(1/4+m)(h')^2+\beta'(1+1360\lambda)q.
+\end{equation}
+Here bars denote means under $\nu$. To prove the claim, assign each low label to its nearer endpoint. Assign a pair to the endpoint for which the sum of the two $x$ coordinates measured from it is at most one. Let $b_0,b_1$ be the sums of component mass times component number assigned to the two endpoints. Thus $b_0+b_1=\beta'$. Dropping the square $(\bar x-b_1-h^\prime/2)^2$ gives
+\[
+   \bar x(1-\bar x)\le (h')^2/4+b_0\bar x+b_1(1-\bar x)-b_0 b_1 .
+\]
+Put $D_\nu=\tfrac12\nu^\top d\nu$. We verify
+\begin{equation}\label{eq:matchingcost}
+ D_\nu\ge b_0(\bar x-q_*)+b_1(1-\bar x-q_*)-b_0 b_1
+                           +\bar s-(h')^2m-3\beta'L .
+\end{equation}
+
+If there is an unrestricted single label $k$ of mass $u$, the other component is either a low label or a pair, since $\beta'>0$. Orient it towards $0$. For a low label $i$,
+\[
+       x_i\le q_*,\qquad d_{ik}\ge x_k-q_*+s_k-L.
+\]
+For a pair $i,j$ use \eqref{eq:conflictdist} and
+\[
+ d_{ik}+d_{jk}\ge x_k-q_*+s_k-L .
+\]
+Indeed average the lower bounds $d_{ij}$ and $2x_k-x_i-x_j+2s_k-s_i-s_j$. In the low case the low mass is $\beta'$, and in the pair case each of the two masses is $\beta'$. Including the internal contribution $(\beta')^2d_{ij}$ in the latter case gives in both cases
+\[
+                  D_\nu\ge \beta'(\bar x-q_*)+u\beta'(s_k-L).
+\]
+In the low case we used $\bar x\le u x_k+\beta' q_*$. Since
+$1-u\le2\beta'$ and $u\le h'$, we have
+\[
+ \bar s-u\beta'(s_k-L)
+ \le uh's_k+(1-u+u\beta')L
+ \le (h')^2m+3\beta'L .
+\]
+This proves \eqref{eq:matchingcost} when an unrestricted singleton occurs.
+
+Without one, $\beta'\ge1/2$ and $\bar s\le L\le3\beta'L$.
+Only a pair and a low label need consideration, allowing zero weight for either. Orient the pair to $0$, write $S=x_i+x_j$ and call the low label $k$. Its cross contribution uses
+\[
+ d_{ik}+d_{jk}\ \ge\
+ \begin{cases}
+   (S-2q_*)+(x_k-q_*),& x_k\le q_*,\\
+   (2-S-2q_*)+(x_k-q_*)-1,& 1-x_k\le q_* .
+ \end{cases}
+\]
+The first follows from the triangle inequality and \eqref{eq:conflictdist}.
+For the second, $2x_k-S\ge1-S+x_k-3q_*$ since $1-x_k\le q_*$.
+More explicitly, let $z$ be the mass of each pair member and $u=1-2z$
+the low mass. Write $R_k$ for the corresponding right side above.
+Then $D_\nu\ge z^2(S-2q_*)+zuR_k$. The coordinate terms on the
+right of \eqref{eq:matchingcost} are precisely
+\[
+ z^2(S-2q_*)+zuR_k+u^2(r_k-q_*)
+\]
+by substituting $(b_0,b_1)=(z+u,0)$ or $(z,u)$, respectively,
+and $\bar x=zS+ux_k$. Here $r_k$ refers to the chosen nearer shore
+and the last term is nonpositive. This proves \eqref{eq:matchingcost}, hence \eqref{eq:matched} since $\beta'q_*+3\beta'L=\beta'(1+1360\lambda)q$.
+
+\para{Averaging.}
+For $q\ge1/2$ the estimate $\bar s\le m$ suffices since $(h')^2+4\beta'q\ge1+(\beta')^2$. Otherwise $h\le h'$ and \eqref{eq:boot} give $mh'\le4\lambda((h')^2+q)$. An unrestricted singleton has mass at most $1-\beta'=h'$ because all other numbers are at most one. Thus $\bar s\le h'm+L\le116\lambda((h')^2+q)\le A$, using $A\ge((h')^2+q)/12$ by splitting at $h'=1/2$. In this case \eqref{eq:joint} gives $\bar s z-Az^2\le\theta/4$
+on $[0,1/2]$. For $A>0$ use $z=\bar s/(2A)$ to obtain
+$\bar s^2\le\theta A$, also true for $A=0$. By \eqref{eq:basic}
+both ranges of $q$ give
+\[
+         \bar s/m\le\min\{1,\sqrt{(h')^2+4\beta'(1+1360\lambda)q}\}.
+\]
+Since $\beta'\le\beta$, we may use the common bound $F(h')$, where
+\[
+ C=\beta(1+1360\lambda),\qquad F(x)=\min\{1,\sqrt{x^2+4Cq}\}.
+\]
+This function is $1$-Lipschitz by the reverse triangle inequality in the plane. Since $(b+f)(h'-h)=\beta f$, averaging over the mixture gives
+\[
+        Y/m\le (b+f)F(h')\le bF(h)+fF(h)+\beta f\le bF(h)+2f .
+\]
+Use $B=bF(h)$ in \eqref{eq:finish}, replacing \eqref{eq:negfine}
+by \eqref{eq:smallerror}. The coefficient $4100s$ in the loss estimate
+becomes $6712\beta s$. To check the resulting version of
+\eqref{eq:absorption}, write $w=W/b\ge\beta s+8192$. Then
+\begin{align*}
+ (1+5\lambda)Cs+14+6712\beta s/w
+ &\le\beta s+14+(1366+6712)\beta s/w\\
+ &\le\beta s+8092<w .
+\end{align*}
+Here $(1+5\lambda)(1+1360\lambda)\le1+1366\lambda$.
+Thus positive loss gives a strict inequality. For $\Phi=0$ the
+rigidity argument following \eqref{eq:absorption} applies unchanged.
+\end{proof}
+

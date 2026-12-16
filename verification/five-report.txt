@@ -1,0 +1,5 @@
+n=100000000: 32 cuts and 243 partitions checked, g=1, H=2n/3.
+All pair inequalities passed. Certified excess over L3 greater than 1580/10^10.
+n=10000000000: 32 cuts and 243 partitions checked, g=1, H=2n/3.
+All pair inequalities passed. Certified excess over L3 greater than 173/10^10.
+PASS

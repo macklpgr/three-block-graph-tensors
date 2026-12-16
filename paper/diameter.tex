@@ -1,0 +1,151 @@
+\section{A cut distribution from a diameter}\label{sec:diameter}
+
+The main difficulty in proving \eqref{eq:value} is that many vertices can be nearly indifferent between shores. Rounding them all to their more likely shore can discard the full correction term. We keep a distribution of cuts and compare two ways it can lose value. First it can produce a suboptimal cut. Second, the geometric distance on an edge can fall strictly below the estimate used in rounding. The second loss is what lets us distinguish vertices that can move \emph{together} in a maximum cut.
+
+\subsection{Coordinates and an identity}
+
+We drop isolated labels before choosing a diameter throughout Sections~\ref{sec:diameter}--\ref{sec:ptolemy}. Any feasible placement restricts to the remaining labels and extends back by duplicating a site. Suppose $P(\rho)\ge M$, $b>0$, and initially assume just the constraints of $B_4$. Take diameter endpoints $o,o'$ and set
+\[
+ D=\rho_{oo'}=1-t^2,\quad d=\rho/D,\quad \theta=t^2/D,\quad
+ m=\frac{t}{2(1-t)},\qquad \lambda=b/W .
+\]
+Here $D\ge M/W>0$ and $0\le t\le\sqrt\lambda$. Define
+\begin{equation}\label{eq:coord}
+ d(o,i)=x_i+s_i,\quad d(o',i)=1-x_i+s_i,\quad
+ r_i=\min(x_i,1-x_i),\quad a_i=x_i(1-x_i).
+\end{equation}
+The triangle inequalities and diameter give $0\le s_i\le r_i\le1/2$. For a probability vector $\nu$ on at most two labels let bars denote its means. Give these labels total mass $z\in[0,1/2]$ and give the anchors masses $1/2-(1-\bar x)z$ and $1/2-\bar x z$. Masses at repeated labels are added. Expansion of $2\mu^\top d\mu\le1+\theta$ gives
+\begin{equation}\label{eq:joint}
+ \bar s z-z^2\bigl(\bar s+\bar x(1-\bar x)-\tfrac12\nu^\top d\nu\bigr)
+                          \le \theta/4 .
+\end{equation}
+With $C_k\le1$ the same calculation applies to any $\nu$ on at most $k-2$ labels. With one label use $z=s_i/[2(s_i+a_i)]$ when the denominator is positive. Then
+\begin{equation}\label{eq:basic}
+    s_i^2\le\theta(s_i+a_i)\le2\theta r_i,\quad
+    s_i\le m,\qquad m^2=\theta(1/4+m).
+\end{equation}
+In fact $s_i^2\le\theta(s_i+1/4)$ and $m$ is the nonnegative root.
+
+Write $Q(x,y)=x+y-2xy$ and $Q_{ij}=Q(x_i,x_j)$. The Ptolemy slack relative to the two anchors is
+\[
+ E_{ij}=Q_{ij}+s_i+s_j+2s_i s_j-d_{ij}\ge0 .
+\]
+If $t=0$, then $s_i=0$ and independent Bernoulli bits of parameters $x_i$ dominate all distances by their separation probabilities. Thus $P\le M$. Equality requires every assignment of positive probability to be optimal. The nondeterministic bits could then be varied independently, so they form a free set. If $H=0$, every bit is deterministic and every label coincides with an anchor by \eqref{eq:coord}. If $H>0$, the value in \eqref{eq:value} strictly exceeds $M$. This disposes of $t=0$ in the main theorem.
+
+For $t<1/2$ put
+\begin{equation}\label{eq:v}
+ v_i=\frac{x_i-s_i}{1-2s_i},\quad r'_i=\min(v_i,1-v_i),\quad
+ V_{ij}=Q(v_i,v_j),\quad U_{ij}=1-V_{ij}.
+\end{equation}
+Use mutually independent Bernoulli bits of parameters $v_i$. The crossing and uncut probabilities on an edge are $V_{ij}$ and $U_{ij}$. For distinct labels $i,j$, $U_{ij}\ge\max(r'_i,r'_j)$, and $r'_i\le r_i\le r'_i+s_i$. Substitution of $x_i=s_i+(1-2s_i)v_i$ gives the identity
+\begin{equation}\label{eq:basicround}
+ d_{ij}=V_{ij}+2(s_i+s_j)U_{ij}+4s_i s_j V_{ij}-E_{ij}.
+\end{equation}
+In particular the linear error is paid on uncut edges. Write
+\[
+ f=M-\sum w_{ij}V_{ij}\ge0,\qquad \sum w_{ij}U_{ij}=b+f .
+\]
+
+\begin{lem}\label{lem:rough}
+If $\lambda\le 2^{-13}$, then $t\le3\lambda$ and $f+\sum w_{ij}E_{ij}\le3tb$.
+\end{lem}
+\begin{proof}
+From \eqref{eq:basic}, $s_i\le r_i/2+\theta$, so $r_i\le2r'_i+2\theta$ and $s_i^2\le4\theta(r'_i+\theta)$. Thus $4s_i s_j\le16\theta(U_{ij}+\theta)$. Summing \eqref{eq:basicround} yields
+\[
+ \theta M+f+\sum w_{ij}E_{ij}\le(4m+16\theta)(b+f)+16\theta^2W
+                              \le 2.4t(b+f).
+\]
+For the last inequality use $t\le1/90$ and $\theta W\le b/D$. Rearranging proves both claims.
+\end{proof}
+
+\subsection{The contribution of curvature}
+
+Define the excess or shortfall in the estimate that retains only the larger $s$ on an uncut edge. Set
+\begin{align}
+ L_{ij}&=\max(s_i,s_j),\qquad J_{ij}=V_{ij}+2L_{ij}U_{ij}-d_{ij},\notag\\
+ G_{ij}&=[J_{ij}]_+,\qquad N_{ij}=[-J_{ij}]_+,\qquad
+ \Phi=f+\sum w_{ij}G_{ij}.                                      \label{eq:resid}
+\end{align}
+We use $Y=\sum w_{ij}U_{ij}L_{ij}$. The resulting score identity is
+\begin{equation}\label{eq:score}
+                P=D\left(M+2Y-\Phi+\sum w_{ij} N_{ij}\right).
+\end{equation}
+By \eqref{eq:basicround}, $0\le G_{ij}\le E_{ij}$.
+
+\begin{lem}[Comparison on an edge]\label{lem:compare}
+Suppose $\rho$ is realized in a CAT$(0)$ space. If $s_i\le\eta r_i$ and $s_j\le\eta r_j$ for $0\le\eta\le1/100$, then
+\[
+         N_{ij}=0,\qquad G_{ij}\ge(1-4\sqrt\eta)(Q_{ij}-|x_i-x_j|).
+\]
+The assertion $N_{ij}=0$ alone holds up to $\eta=1/12$.
+\end{lem}
+\begin{proof}
+Put $h_i=s_i(1+s_i)$ and form the two Euclidean comparison triangles on the unit base $oo'$, one above and one below. Their tips have coordinates
+\[
+          X_i=x_i+(2x_i-1)s_i,\qquad |Y_i|=2\sqrt{a_i h_i}.
+\]
+Both projections belong to the base, since $s_i\le\min(x_i,1-x_i)$ and likewise for $j$. Compare to the point where the straight segment between the tips meets the base. The CAT$(0)$ inequalities in the two triangles and the triangle inequality give
+\[
+ d_{ij}^2\le C^2=(X_i-X_j)^2+(|Y_i|+|Y_j|)^2 .
+\]
+Writing $B=Q_{ij}+s_i+s_j+2s_i s_j$, direct expansion gives the useful square
+\begin{equation}\label{eq:comp}
+                 B^2-C^2=4\left(\sqrt{a_i a_j}-\sqrt{h_i h_j}\right)^2 .
+\end{equation}
+Let $Q=Q_{ij}$ and $l=|x_i-x_j|$. Then $Q^2-l^2=4a_i a_j$ and $Q\ge\max(r_i,r_j)$. For $0\le\eta\le1/12$ we have $h_i\le2.1\eta a_i$ and $B\le(1+2.1\eta)Q$. By \eqref{eq:comp},
+\[
+  C^2\le l^2+9\eta Q^2,\qquad C\le l+3\sqrt\eta\,Q.
+\]
+Dividing \eqref{eq:comp} by $B+C$ gives
+\[
+ E_{ij}\ge B-C\ge\frac{(1-2.1\eta)^2}{1+2.1\eta+3\sqrt\eta}(Q-l)
+       \ge(1-3\sqrt\eta-6.3\eta)(Q-l).
+\]
+If $Q=0$ the conclusion is immediate.
+
+By \eqref{eq:basicround} we must subtract $2\min(s_i,s_j)U_{ij}+4s_i s_j V_{ij}$ from $E_{ij}$ to get $J_{ij}$. Write $u=\min(r_i,r_j)$ and $v=\max(r_i,r_j)$. If the nearer endpoints are the same, $Q-l=2u(1-v)\ge u$. Otherwise $Q-l=2uv$ and $U_{ij}\le u+v$. Either choice is valid at ties. In both cases the subtraction is at most $(2\eta+2\eta^2)(Q-l)$. For $\sqrt\eta\le1/10$ this gives the stated bound on $G_{ij}$. For $\eta\le1/12$ use instead $B+C\le2(1+2.1\eta)Q$ in \eqref{eq:comp}. The resulting coefficient of $Q-l$ in the bound on $E_{ij}$ is at least
+\[
+       \frac{(1-2.1\eta)^2}{2(1+2.1\eta)}>2\eta+2\eta^2,
+\]
+which proves the remaining assertion.
+\end{proof}
+
+\subsection{Shared slack at the diameter}
+
+Fix $t>0$ and set $s_*=\max_i s_i=mp$, $a=1-p$ and $e=m-s_*=ma$. We call a label \emph{regular} when $s_i\le r_i/100$. The next estimates control all other labels uniformly, even as $p$ approaches one.
+
+\begin{lem}\label{lem:transfer}
+Assume $\lambda\le2^{-13}$. Under the constraints of $B_4$, every label satisfies
+\begin{equation}\label{eq:si}
+             s_i\le4t r_i+2.1t\sqrt{a r_i}+4.1 t^2a .
+\end{equation}
+Each nonregular label has $s_i\le450te$. If in addition the table is realized in a CAT$(0)$ space, then
+\begin{equation}\label{eq:neg}
+                         \sum w_{ij}N_{ij}\le140 bte .
+\end{equation}
+\end{lem}
+\begin{proof}
+Let $k$ attain $s_*$. Give $k,i$ masses $z,w\ge0$, $z+w\le1/2$, with the remaining masses at the anchors as in \eqref{eq:joint}. Put $R_i=s_i+r_i$. Expansion and the triangle inequality give
+\begin{equation}\label{eq:master}
+ s_* z+s_i w-(1/4+m)z^2-R_i(2zw+w^2)\le\theta/4 .
+\end{equation}
+Indeed the coefficient at $k$ is at most $1/4+m$ and at $i$ at most $R_i$. Half the mixed coefficient is $(s_i+s_*+Q_{ik}-d_{ik})/2\le R_i$ by the reverse triangle inequality using the anchor nearer $i$. This argument permits $k=i$ because we add the masses before evaluating the test.
+
+In \eqref{eq:master} take $z=s_*/[2(1/4+m)]=pt/(1+t)$. The remaining right side is $\theta(1-p^2)/4$. With $w=\tfrac12\sqrt{\theta(1-p^2)/R_i}$ when $0<w\le1/4$, this gives
+\[
+             s_i\le 2z R_i+\sqrt{\theta(1-p^2)R_i}.
+\]
+If the indicated $w$ is larger, using $w=1/4$ gives $s_i\le2zR_i+2\theta(1-p^2)$. A zero optimum is treated by a limit, and $R_i=0$ is trivial. Now $R_i\le2r_i$, $1-p^2\le2a$ and $t\le3\lambda$, proving \eqref{eq:si}.
+
+For a nonregular label we use a different transfer. Give $k$ mass $z=t/(1+t)$ and both anchors mass $(1-z)/2$. In $2\mu^\top d\mu\le 1/D$ this leaves slack $4z(1-z)e$. Move any mass $\xi$ with $0<\xi\le1/8$ from the nearer anchor to $i$. Dividing the change by $4\xi$ and using the triangle inequality for the distance to $k$ gives
+\[
+        (1-2z-\xi)s_i\le(\xi+z)r_i+z(1-z)e/\xi .
+\]
+For $r_i<100s_i$ take $\xi=1/202$. Since $z\le3/8192$, this gives $s_i\le450te$. For $r_i<12s_i$ take $\xi=1/26$ to obtain $s_i\le54te$.
+
+For \eqref{eq:neg} assume the extra curvature hypothesis. If $r_i\ge12s_i$ and $r_j\ge12s_j$, then $N_{ij}=0$ by Lemma~\ref{lem:compare}. If just $r_i<12s_i$, then $s_j\le r_j/12\le U_{ij}/11$. Equation \eqref{eq:basicround} gives $N_{ij}\le 128te U_{ij}$. If $r_i<12s_i$ and $r_j<12s_j$ use $N_{ij}\le108te U_{ij}+4(54te)^2$. Thus the left side of \eqref{eq:neg} is at most
+\[
+              128te(b+f)+4(54te)^2 W\le140 bte
+\]
+by Lemma~\ref{lem:rough}, $Wt\le3b$ and $e\le m\le0.51t$.
+\end{proof}

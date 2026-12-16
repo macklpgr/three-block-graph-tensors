@@ -1,0 +1,113 @@
+\section{Books and a one-dimensional approximation problem}\label{sec:books}
+
+We prove the remaining assertions of Theorem~\ref{thm:finite}, deferring the evaluation of $\Delta_2$ to Appendix~\ref{sec:fourmass}. The constant $\Delta_h$ comes from approximating a distribution function by a step function with at most $h$ jumps. Both the support and the coefficients in \eqref{eq:Delta} may vary.
+
+\subsection{An equivalent variational formula}
+
+For a signed measure $\sigma$ on $[0,1]$ write $\|\sigma\|_K^2=\iint K(x,y)\,d\sigma(x)\,d\sigma(y)$. For finite measures on a list of positions we also use matrix notation. If $F_\sigma$ is its cumulative distribution function, the covariance representation gives
+\begin{equation}\label{eq:variance}
+             \|\sigma\|_K^2=\min_{a\in\R}\int_0^1(F_\sigma(x)-a)^2\,dx.
+\end{equation}
+
+\begin{lem}\label{lem:variational}
+For finite $h$, $\Delta_h$ is the supremum of all $c\ge0$ for which there is a finitely supported probability $\alpha$ on $(0,1)$ such that
+\begin{equation}\label{eq:step}
+     \|\alpha-\xi\|_K^2\ge c\,(2|\xi|-1)
+\end{equation}
+for every nonnegative measure $\xi$ supported on at most $h$ points of $\operatorname{supp}\alpha$. Here $|\xi|$ denotes its total mass.
+\end{lem}
+\begin{proof}
+For fixed positions and admissible $y$, maximize \eqref{eq:Delta} over $\alpha$. Suppose the maximum $c$ is positive. Write $m=\alpha^\top y$, $J=\alpha^\top K\alpha$, so $m^2=J+c$. Varying mass between any two positive coordinates at the maximum gives
+\begin{equation}\label{eq:sig}
+              m y_i=(K\alpha)_i+c\qquad(\alpha_i>0).
+\end{equation}
+The constant follows by averaging over $\alpha$. Endpoints cannot occur in this support since there $y_i=0$. Repeated positions on the support have the same $y_i$ and can be merged. On this list, admissibility implies
+\[
+            2m\,\xi^\top y-m^2\le(\xi^\top y)^2\le\xi^\top K\xi .
+\]
+Substitution gives \eqref{eq:step}. Conversely, given \eqref{eq:step} with $c>0$, use $m=\sqrt{J+c}$ and define $y_i$ by \eqref{eq:sig} on the support. Then $\alpha^\top y=m$. Apply the rearranged inequality $2m\,\xi^\top y-m^2\le\xi^\top K\xi$ to every nonnegative multiple of an $h$-point law. This is equivalent to admissibility. These arguments suffice since zero is admissible in both optimizations.
+\end{proof}
+
+\subsection{Sharp bounds as the support grows}
+
+Take $\alpha$ as in Lemma~\ref{lem:variational} and set $F=F_\alpha$. For $U$ uniform on $(0,1)$ let $\xi$ put mass $1/h$ at each quantile of $\alpha$ of level $(j+U)/h$, $0\le j<h$. For fixed $x$ we have, almost surely,
+\[
+ h(F_\xi(x)-F(x))=\lfloor hF(x)+1-U\rfloor-hF(x).
+\]
+Subtracting $1/2-U$ makes the right side uniform on $[-1/2,1/2]$. Since \eqref{eq:variance} permits the same shift at every $x$, we obtain
+\[
+                  c\le\E\|\alpha-\xi\|_K^2\le1/(12h^2).
+\]
+
+For the reverse asymptotic bound put $\beta=1/[2(h+1)]$. Take $\alpha_n$ uniform on $n$ equally spaced midpoints of subintervals partitioning $[\beta,1-\beta]$. Its distribution function differs by at most $1/n$ from the uniform law's distribution function on that interval. There the latter is affine, increasing from zero to one. Its squared integral error against any function constant on at most $h+1$ consecutive intervals is at least
+\[
+                R_h=\frac{1-2\beta}{12(h+1)^2}.
+\]
+Indeed the best constant on a subinterval of length $l$ is the midpoint value, with integrated error $l^3/[12(1-2\beta)^2]$. Sum and use convexity. For any $\xi$ allowed in \eqref{eq:step}, $F_\xi+a$ is such a step function on the interval. On the two exterior intervals the squared errors contribute $\beta[a^2+(1-|\xi|-a)^2]$. By the triangle inequality in $L^2$ and \eqref{eq:variance},
+\[
+ \|\alpha_n-\xi\|_K^2\ge
+     (\sqrt{R_h}-1/n)_+^2+\tfrac\beta2(1-|\xi|)^2.
+\]
+This is at least $c_n(2|\xi|-1)$ for the nonnegative solution of $c_n+2c_n^2/\beta=(\sqrt{R_h}-1/n)_+^2$, by completing the square in $|\xi|$. Taking $n\to\infty$ and then $h\to\infty$ proves $h^2\Delta_h\to1/12$.
+
+\subsection{The three-label constant}
+
+For $h=1$ the greatest possible $y$ is $a(x)=\sqrt{x(1-x)}$. Put
+\[
+ z=\frac1{1+\exp(2)},\quad m=\frac{a(z)}{1-2z},\quad c=\frac{z}{2(1-2z)}.
+\]
+On $[z,1-z]$ take the measure $\tau$ with density $m/(4a(x)^3)$ and zero density elsewhere. It is a probability since $a''=-1/(4a^3)$ and $m a'(z)=1/2$. Its potential $u(x)=\int K(x,r)\,d\tau(r)$ is $m a(x)-c$ on $[z,1-z]$ and follows the two tangent lines to the endpoints $(0,0),(1,0)$ elsewhere. This follows by matching second derivatives and boundary values. Thus $u\ge ma-c$ everywhere. Integration gives
+\[
+             \int a\,d\tau=\frac m2\log\frac{1-z}{z}=m,\qquad
+             \|\tau\|_K^2=m^2-c .
+\]
+For every probability $\alpha$, Cauchy--Schwarz first for the kernel and then in two dimensions gives
+\[
+        m\int a\,d\alpha\le\|\alpha\|_K\sqrt{m^2-c}+c
+                              \le m\sqrt{\|\alpha\|_K^2+c}.
+\]
+Equality holds for $\tau$, which can be approximated by finite probabilities since $a,K$ are continuous. This proves the asserted value of $\Delta_1$.
+
+\subsection{The matching books}
+
+Fix a finite law $\alpha$ with positive masses on $0<x_1<\cdots<x_n<1$ satisfying \eqref{eq:step} for $c>0$. Take $m,y,J$ from its converse proof, and put
+\[
+ p=\sum_i\alpha_i x_i,\qquad
+ g_i=\sum_{j<i}\alpha_j-\sum_{j>i}\alpha_j,\qquad
+ a=1+(p-1/2)/L,\qquad b_0=1-(p-1/2)/L .
+\]
+For $L\to\infty$ construct a book with spine $AB$ of weight $L$. Give the two arms of page $i$ weights
+\[
+      w_{Ai}=\alpha_i\left(a+\frac{a b_0}{2L}g_i\right),\qquad
+      w_{Bi}=\alpha_i\left(b_0-\frac{a b_0}{2L}g_i\right).
+\]
+All weights are positive eventually, $W=L+2$ and $b=1+O(L^{-1})$.
+
+\para{Full mass tests.}
+For any distance table $\rho$ with $C_\infty(\rho)\le1$, the terms involving $g_i$ in the score are bounded by
+\[
+  \frac{a b_0}{2L}\sum_{i<j}\alpha_i\alpha_j
+      (\rho_{Aj}-\rho_{Bj}-\rho_{Ai}+\rho_{Bi})
+   \ \le\ \frac{a b_0}{L}\sum_{i<j}\alpha_i\alpha_j\rho_{ij}.
+\]
+With this replacement the weights on all pairs are $4K_L\mu_i\mu_j$, where $\mu$ is proportional to $(La,Lb_0,a b_0\alpha)$ and
+\[
+ K_L=\frac{(L(a+b_0)+a b_0)^2}{4L a b_0}
+     = L+1+\frac{1/4+(p-1/2)^2}{L}+O(L^{-2}).
+\]
+Hence $A_\infty\le K_L$. This is compatible with the exact weighted book calculation in \cite[Corollary 6(ii) and Section 6.4]{Wang}.
+
+\para{Restricted mass tests.}
+Put $A$ at $0$ and $B$ at $1$ on a unit interval. At $x_i$ attach a branch of length $s_i=m y_i/L$ and place page $i$ at its tip. Multiply the resulting tree distances by $D=(1+m^2/L^2)^{-1}$. With total page mass $z$ and conditional law $\nu$ on the pages, the unscaled test is at most
+\[
+ 1-4z^2\nu^\top K\nu+4z\,\nu^\top s .
+\]
+This follows by bounding the horizontal contribution by $4\bar x(1-\bar x)-4z^2\nu^\top K\nu$, where $\bar x$ includes the anchors. If both anchors occur and the support size is at most $h+2$, admissibility of $y$ makes this at most $1+m^2/L^2$. With at most one anchor, the horizontal coordinates lie in an interval of fixed length less than one. The mass test for a line is at most the length of the interval, by integration of threshold cuts. The branch contribution is $O(1/L)$, so these tests also pass for large $L$.
+
+Since $\sum\alpha_i g_i x_i=\sum_{i<j}\alpha_i\alpha_j(x_j-x_i)=p(1-p)-J$, the score of the scaled tree is
+\begin{align*}
+ P&=D\left[L+1+
+       \frac{2m^2+2(p-1/2)^2+a b_0(p(1-p)-J)}{L}\right]\\
+  &=K_L+c/L+O(L^{-2}).
+\end{align*}
+Thus $\liminf W(A_k-A_\infty)/b^2\ge c$. Taking the supremum over \eqref{eq:step} and using \eqref{eq:deltaall} proves \eqref{eq:deltaexact}.

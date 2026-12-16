@@ -1,0 +1,3 @@
+3872 graph and capacity combinations. Independent-set duality checked.
+20380 component laws. Mean, support, height coefficients and marginals checked.
+PASS

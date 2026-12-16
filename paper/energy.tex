@@ -1,0 +1,49 @@
+\section{Energy of signed ultrametric similarities}\label{sec:energy}
+
+The finite support sizes in Theorem~\ref{thm:support} require a parity correction. We give its exact form and all equality cases. The inequality is also used in \cite{LongEdges}. We include the square completion and the equality analysis here for completeness.
+
+\begin{thm}\label{thm:energy}
+Let $h\ge1$ be an integer and let $c_{ij}=c_{ji}\in[0,1]$, $c_{ii}=1$, satisfy $c_{ij}\ge\min(c_{il},c_{lj})$ for all $i,j,l$. Choose $\sigma_i\in\{-1,1\}$ and put $K_{ij}=\sigma_i\sigma_j c_{ij}$. For every probability vector $\mu$ on these $h$ labels,
+\[
+ \sum_{i,j}\mu_i\mu_j\sqrt{1-K_{ij}}\le1-\frac1{T_h},
+ \qquad T_h=\frac{2\lfloor h/2\rfloor}{2-\sqrt2}+(h\bmod2).
+\]
+Equality holds exactly for disjoint opposite-sign pairs with similarity one, one additional singleton if $h$ is odd, and all similarities between blocks zero. Each paired label has mass $1/[(2-\sqrt2)T_h]$ and the singleton has mass $1/T_h$.
+\end{thm}
+
+\begin{proof}
+Put $a=\sqrt2-1$, $d=1-a$ and
+\[
+ A(c)=1-\sqrt{1-c},\qquad B(c)=\sqrt{1+c}-1,\qquad
+ \delta(c)=A(c)-B(c)=\tfrac12(A(c)^2+B(c)^2).
+\]
+Let $M_{ij}=1-\sqrt{1-K_{ij}}$. Then
+\[
+ M=dI+G+H,\quad G_{ij}=\sigma_i\sigma_j B(c_{ij}),\quad
+ H_{ij}=\delta(c_{ij})\one_{\{i\ne j,\ \sigma_i=\sigma_j\}} .
+\]
+The matrix $G$ is positive semidefinite. Indeed the relations $c_{ij}\ge s$ for $0<s\le1$ are nested equivalence relations, and $G$ integrates the signed block matrices against $dB(s)$. Also $H$ is entrywise nonnegative. Hence $\mu^\top M\mu\ge d/h$, proving the even bound.
+
+
+\para{The odd correction.}
+For odd $h$ choose a sign in strict majority. Descend the nested partitions, retaining at each refinement a child with a strict majority of this sign, then choose an index $i$ of that sign in the final class. After removing $i$ its sign has at least as many representatives as the other sign in its class at every threshold. Integrating over the threshold gives $\sum_{j\ne i}K_{ij}\ge0$.
+
+Put $R=[h]\setminus\{i\}$, $u=M_{Ri}$, $x=\mu_i$, $v=\mu_R$ and $\lambda=1/T_h$. The choice of column gives
+\[
+           \|\one-u\|^2=\sum_{j\ne i}(1-K_{ij})\le h-1 .
+\]
+Let $t=\min(x/\lambda,1)$, $z=x-t\lambda$ and $w=\one-tu$. By convexity $\|w\|^2\le h-1$. We separate $x=t\lambda+z$ in the cross term, retaining the first portion exactly and using $G$ for the second. With $i$ listed first, completing the square gives the identity
+\begin{align*}
+ \mu^\top M\mu-\lambda
+  &=(x-\lambda)^2-z^2 + d z^2+(z,v)^\top G(z,v)
+      +2z H_{iR}v+v^\top H_{RR}v\\
+  &\qquad +d\|v-\lambda w/d\|^2
+      +\frac{\lambda^2}{d}(h-1-\|w\|^2).
+\end{align*}
+In the expansion use $x+\one^\top v=1$ and $\lambda^2(1+(h-1)/d)=\lambda$. Each term is nonnegative, grouping the first two since $z=(x-\lambda)_+$. Equality requires $z=0$, $x=\lambda$, $v=\lambda(\one-u)/d$, and zero forms for $G_{RR}$ and $H_{RR}$ on $v$.
+
+\para{Rigidity.}
+On any set of positive weights with zero forms for both $G$ and $H$, there is no positive similarity between distinct labels of the same sign. The signed sum of weights on every class near level one must vanish by the integral representation of $G$. Thus the set consists of opposite pairs at similarity one with equal weights in each. Cross similarities vanish because the two labels in a pair have identical similarities to any other label.
+
+In the even case equality requires uniform masses and these two zero forms. In the odd case all masses must be positive. A zero entry would allow the stronger bound $d/(h-1)>\lambda$ on the remaining labels if $h>1$. Thus $R$ consists of opposite pairs. Within each pair the two masses are $\lambda\sqrt{1-c}/d,\lambda\sqrt{1+c}/d$ for the common similarity $c$ to $i$. They are equal only if $c=0$. Hence $v=\lambda\one/d$, including the empty case. Substitution verifies attainment in both parities.
+\end{proof}

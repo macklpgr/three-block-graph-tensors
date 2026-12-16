@@ -1,0 +1,6 @@
+Gap choice and both W=23 boundary examples passed.
+8091 four-vertex books, including rational boundary perturbations.
+4 vertices, weights 0 to 5: 42375 nonbipartite, 22892 satisfy the criterion.
+5 vertices, weights 0 to 2: 53168 nonbipartite, 31439 satisfy the criterion.
+95543 comparisons, 54331 inside the theorem, 3244 with W_* <= W < 4b and 847 with W < W_*.
+PASS
