@@ -2,9 +2,9 @@
 
 **Mack Grenfell · 16 December 2026**
 
-[Paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Verification guide](verification/README.md) · [Checksums](SHA256SUMS)
+[Paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Verification guide](verification/README.md) · [Checksums](SHA256SUMS) · [Citation](#citation)
 
-**Primarily AI-generated, unrefereed preprint.** AI systems contributed to the mathematical investigation, exposition, programming, formalization and critical review. The author reports human checks of the original manuscript. The additions in this revision, including the uniform five-label estimate, sharp three-block comparison and four-vertex construction, have had AI review only.
+**Primarily AI-generated, unrefereed preprint.** AI systems contributed to the mathematical investigation, exposition, programming, formalization and critical review. Mack Grenfell reports human checks of the original manuscript. The additions in this revision, including the uniform five-label estimate, sharp three-block comparison and four-vertex construction, have had AI review only.
 
 ## Main result
 
@@ -63,3 +63,15 @@ Open `build/main.pdf`. No bibliography tool, network access, external figures or
 The [verification guide](verification/README.md) gives the seven Python checks and the pinned Lean replay. Only the rational enclosure in Appendix A is required for a proof. The other Python checks exercise finite examples and particular reductions. All scripts use the Python standard library.
 
 The 33 Lean files prove the coarser Ptolemy theorem at \(W\ge 2^{25}b^2/g\), six scalar comparisons used in Section 3, and the signed energy upper bound in Appendix B. The sharp thresholds, the matching reduction, the three-block equality classification and the tensor inputs are outside this formal guarantee.
+
+## Citation
+
+[Mack Grenfell](https://orcid.org/0009-0009-6690-5121) (contributor). *When three blocks determine the asymptotic rank of a graph tensor*. Preprint, 2026. [GitHub release v1](https://github.com/macklpgr/three-block-graph-tensors/releases/tag/v1).
+
+The text is primarily AI-generated. The [citation file](CITATION.cff) lists names for contributor credit only.
+
+[Source and checks at `72509288b60e`](https://github.com/macklpgr/three-block-graph-tensors/tree/72509288b60ea8db3dbdf3c1edcb8660a6fa1acf) · [Original release PDF](https://github.com/macklpgr/three-block-graph-tensors/releases/download/v1/three-block-graph-tensors.pdf)
+
+SHA-256 of the release PDF
+
+`d9711ded4a124e70fa3809f0904c05b6cd4f1302f752779e3fd6448e99038f9a`
