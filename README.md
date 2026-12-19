@@ -4,7 +4,9 @@
 
 [Paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Verification guide](verification/README.md) · [Checksums](SHA256SUMS) · [Citation](#citation)
 
-**Primarily AI-generated, unrefereed preprint.** AI systems contributed to the mathematical investigation, exposition, programming, formalization and critical review. Mack Grenfell reports human checks of the original manuscript. The additions in this revision, including the uniform five-label estimate, sharp three-block comparison and four-vertex construction, have had AI review only.
+> **Review correction · 19 December 2026.** Mack Grenfell did not personally check the mathematical arguments in this or any earlier draft. The earlier README incorrectly reported human checks. The human checking reported on Hexagon for [2612.03430v1](https://hexagonmath.org/2612.03430v1) was entered in error.
+
+**Primarily AI-generated, unrefereed preprint.** AI systems contributed to the mathematical investigation, exposition, programming, formalization and critical review. The additions in this revision, including the uniform five-label estimate, sharp three-block comparison and four-vertex construction, have had AI review only.
 
 ## Main result
 
